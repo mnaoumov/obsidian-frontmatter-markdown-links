@@ -57,10 +57,10 @@ This plugin offers to install it, once, and carries your old `Should handle rena
 
 | Plugin | Features | How `Frontmatter Markdown Links` differs |
 | --- | --- | --- |
-| [`Frontmatter Link Repair`](https://community.obsidian.md/plugins/frontmatter-link-repair) | Finds unquoted frontmatter wikilinks; previewed file rewrites | Complementary repair: makes existing links work without rewriting note text |
-| [`Frontmatter Links`](https://github.com/Trikzon/obsidian-frontmatter-links) | Archived/unlisted; renders frontmatter links | Broader link support: splits multi-link values; resolves each target and counts backlinks |
+| [`Frontmatter Link Repair`](https://community.obsidian.md/plugins/frontmatter-link-repair) | Finds unquoted frontmatter wikilinks; previews and applies quoting rewrites; keeps restore copies | Complementary to `Frontmatter Link Repair`: makes frontmatter links work as written, without rewriting note text |
+| [`Frontmatter Links`](https://github.com/Trikzon/obsidian-frontmatter-links) | Archived and unlisted; renders frontmatter links in the editor; optional hidden quotes; graph toggle | Supersedes `Frontmatter Links`: covers its link rendering; adds: each link of a multi-link value on its own; the Properties panel and Bases |
 
-Last searched for similar plugins on 2026-10-26.
+Last searched for similar plugins on 2026-11-27.
 
 ## Installation
 
