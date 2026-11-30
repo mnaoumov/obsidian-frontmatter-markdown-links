@@ -79,7 +79,7 @@ caption: Close the Source mode copy
 require('/demoSetup.ts').closeFrontmatterLinksNoteSourceMode(app);
 ```
 
-Manual equivalent: open this note in a new pane, switch it to `Source mode` (the **Toggle Live Preview/Source mode** command), `Ctrl`-click the link, then close the pane.
+Manual equivalent: open this note in a new pane, switch it to `Source mode` (the `Toggle Live Preview/Source mode` command), `Ctrl`-click the link, then close the pane.
 
 Every link above points at a real note, so they all resolve. Because they resolve, they also register as **backlinks** on their targets - see [02 Backlinks](<./02 Backlinks.md>).
 
