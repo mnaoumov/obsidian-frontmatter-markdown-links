@@ -86,7 +86,7 @@ export class FrontmatterMarkdownLinksCache {
 
   public add(filePath: string, link: FrontmatterLinkCache): void {
     const previous = this.records.get(filePath);
-    this.setRecord(filePath, { links: [...previous?.links ?? [], { ...link }], mtime: previous?.mtime ?? null });
+    this.setRecord(filePath, { links: [...(previous?.links ?? []), { ...link }], mtime: previous?.mtime ?? null });
   }
 
   public async adoptSeeds(params: FrontmatterMarkdownLinksCacheAdoptSeedsParams): Promise<void> {
@@ -268,7 +268,7 @@ export class FrontmatterMarkdownLinksCache {
   }
 
   private async readLegacy(app: App): Promise<Map<string, FileRecord>> {
-    const request = window.indexedDB.open(`${app.appId}/${PLUGIN_ID}`, 1);
+    const request = activeWindow.indexedDB.open(`${app.appId}/${PLUGIN_ID}`, 1);
     request.onupgradeneeded = (): void => {
       request.result.createObjectStore('file-mtime', { keyPath: 'filePath' });
       request.result.createObjectStore('frontmatter-links', { keyPath: 'filePath' });
@@ -457,6 +457,6 @@ async function getResult<T>(request: IDBRequest<T>): Promise<T> {
 async function hashText(text: string): Promise<string> {
   const HEX_RADIX = 16;
   const HEX_BYTE_LENGTH = 2;
-  const hash = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+  const hash = await activeWindow.crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
   return Array.from(new Uint8Array(hash), (byte) => byte.toString(HEX_RADIX).padStart(HEX_BYTE_LENGTH, '0')).join('');
 }

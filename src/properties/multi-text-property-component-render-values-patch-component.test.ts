@@ -189,7 +189,7 @@ describe('MultiTextPropertyComponentRenderValuesPatchComponent', () => {
     callRenderValues(prototype, target);
 
     const contentEl = target.rootEl.querySelector('.multi-select-pill-content');
-    const divs = [...contentEl?.querySelectorAll('div') ?? []];
+    const divs = [...(contentEl?.querySelectorAll('div') ?? [])];
     expect(divs.some((divEl) => divEl.textContent.includes('trailing'))).toBe(true);
   });
 
