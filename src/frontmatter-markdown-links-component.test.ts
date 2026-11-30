@@ -169,7 +169,9 @@ vi.mock('./editor/editor-get-clickable-token-at-patch-component.ts', async () =>
 
 // Stub the bases context constructor extraction (a runtime-coupled sibling module tested on its own).
 // The component test drives the patching orchestration, so the resolved constructor is set per run.
-vi.mock('@obsidian-typings/obsidian-public-latest/implementations', () => ({
+// The rest of the module stays real, since `@mnaoumov/obsidian-lib` imports from it too.
+vi.mock('@obsidian-typings/obsidian-public-latest/implementations', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@obsidian-typings/obsidian-public-latest/implementations')>()),
   getBasesContextConstructor: vi.fn()
 }));
 

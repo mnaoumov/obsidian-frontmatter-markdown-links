@@ -320,7 +320,7 @@ export class FrontmatterMarkdownLinksComponent extends LayoutReadyComponent {
     let mdFile = this.app.vault.getMarkdownFiles()[0];
     let shouldDeleteMdFile = false;
     if (!mdFile) {
-      mdFile = await this.app.vault.create(`__TEMP__${window.crypto.randomUUID()}.md`, '');
+      mdFile = await this.app.vault.create(`__TEMP__${activeWindow.crypto.randomUUID()}.md`, '');
       shouldDeleteMdFile = true;
     }
 
