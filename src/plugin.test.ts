@@ -110,9 +110,9 @@ vi.mock('./frontmatter-markdown-links-component.ts', async () => {
   return { FrontmatterMarkdownLinksComponent };
 });
 
-// eslint-disable-next-line import-x/first, import-x/imports-first -- vi.mock must precede imports.
+// eslint-disable-next-line import-x/first -- vi.mock must precede imports.
 import { Plugin } from './plugin.ts';
-// eslint-disable-next-line import-x/first, import-x/imports-first -- vi.mock must precede imports.
+// eslint-disable-next-line import-x/first -- vi.mock must precede imports.
 import { PluginSettingsComponent } from './settings/plugin-settings-component.ts';
 
 const PLUGIN_MANIFEST: PluginManifest = {

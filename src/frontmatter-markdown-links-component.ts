@@ -317,6 +317,7 @@ export class FrontmatterMarkdownLinksComponent extends LayoutReadyComponent {
   private async patchBasesNote(): Promise<void> {
     const basesContextCtor = getBasesContextConstructor(this.app);
 
+    // eslint-disable-next-line obsidian-dev-toolkit/no-vault-walk-before-metadata-cache-ready -- Takes any one note as the Bases context host to reach its prototype; it reads no metadata cache, and patching later would miss Bases views opened at startup.
     let mdFile = this.app.vault.getMarkdownFiles()[0];
     let shouldDeleteMdFile = false;
     if (!mdFile) {
