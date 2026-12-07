@@ -25,7 +25,7 @@ vi.mock('./abstract-input-suggest-select-suggestion-patch-component.ts', async (
   };
 });
 
-// eslint-disable-next-line import-x/first, import-x/imports-first -- The mock above must precede this import.
+// eslint-disable-next-line import-x/first -- The mock above must precede this import.
 import { AbstractInputSuggestGetValuePatchComponent } from './abstract-input-suggest-get-value-patch-component.ts';
 
 class TestSuggest extends AbstractInputSuggest<unknown> {

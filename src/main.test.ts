@@ -12,9 +12,9 @@ vi.mock('./plugin.ts', () => ({
   Plugin: class MockPlugin {}
 }));
 
-// eslint-disable-next-line import-x/first, import-x/imports-first -- vi.mock must precede imports.
+// eslint-disable-next-line import-x/first -- vi.mock must precede imports.
 import PluginDefault from './main.ts';
-// eslint-disable-next-line import-x/first, import-x/imports-first -- vi.mock must precede imports.
+// eslint-disable-next-line import-x/first -- vi.mock must precede imports.
 import { Plugin } from './plugin.ts';
 
 describe('main', () => {

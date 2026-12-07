@@ -29,7 +29,7 @@ vi.mock('./text-property-widget-component-render-patch-component.ts', async () =
   };
 });
 
-// eslint-disable-next-line import-x/first, import-x/imports-first -- vi.mock must precede this import.
+// eslint-disable-next-line import-x/first -- vi.mock must precede this import.
 import { TextPropertyWidgetRenderPatchComponent } from './text-property-widget-render-patch-component.ts';
 
 type RenderFunction = PropertyWidget<TextPropertyWidgetComponent>['render'];

@@ -236,23 +236,23 @@ vi.mock('@mnaoumov/obsidian-lib/loop', async (importOriginal) => {
   };
 });
 
-// eslint-disable-next-line import-x/first, import-x/imports-first -- vi.mock must precede imports.
+// eslint-disable-next-line import-x/first -- vi.mock must precede imports.
 import { loop } from '@mnaoumov/obsidian-lib/loop';
-// eslint-disable-next-line import-x/first, import-x/imports-first -- vi.mock must precede imports.
+// eslint-disable-next-line import-x/first -- vi.mock must precede imports.
 import { getCacheSafe } from '@mnaoumov/obsidian-lib/metadata-cache';
-// eslint-disable-next-line import-x/first, import-x/imports-first -- vi.mock must precede imports.
+// eslint-disable-next-line import-x/first -- vi.mock must precede imports.
 import {
   getMarkdownFilesSorted,
   trashSafe
 } from '@mnaoumov/obsidian-lib/vault';
-// eslint-disable-next-line import-x/first, import-x/imports-first -- vi.mock must precede imports.
+// eslint-disable-next-line import-x/first -- vi.mock must precede imports.
 import { getBasesContextConstructor } from '@obsidian-typings/obsidian-public-latest/implementations';
 
-// eslint-disable-next-line import-x/first, import-x/imports-first -- vi.mock must precede imports.
+// eslint-disable-next-line import-x/first -- vi.mock must precede imports.
 import { LinkFixer as LinkFixerCls } from './bases/link-fixer.ts';
-// eslint-disable-next-line import-x/first, import-x/imports-first -- vi.mock must precede imports.
+// eslint-disable-next-line import-x/first -- vi.mock must precede imports.
 import { FrontmatterMarkdownLinksComponent } from './frontmatter-markdown-links-component.ts';
-// eslint-disable-next-line import-x/first, import-x/imports-first -- vi.mock must precede imports.
+// eslint-disable-next-line import-x/first -- vi.mock must precede imports.
 import { PatchedInputElementMap as PatchedInputElementMapCls } from './properties/patched-input-element-map.ts';
 
 interface ComponentAppAccess {

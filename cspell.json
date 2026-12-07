@@ -39,7 +39,11 @@
     "Wikilink",
     "wikilink",
     "Wikilinks",
-    "wikilinks"
+    "wikilinks",
+    "dprint",
+    "edgedriver",
+    "esbuild",
+    "geckodriver"
   ],
   "ignoreWords": [],
   "import": [],
