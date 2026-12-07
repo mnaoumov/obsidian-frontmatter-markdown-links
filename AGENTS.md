@@ -15,3 +15,7 @@ The cache owns debounced writes and connection disposal. Replacement and unload 
 ## Desktop test setup
 
 The desktop projects use `scripts/cache-integration-global-setup.ts` for startup and `scripts/cache-integration-after-layout-ready-global-setup.ts` for enabling the plugin after layout ready. Both install the toolkit's integration helper plugin and share `scripts/cache-integration-setup.ts` to register its library resolver. The restart regression needs the real `LocalDataStore` through the serialized callback's `lib` bag. `npm run test:integration:desktop` runs both timings. Other standard projects retain their shared setup.
+
+## The documentation site is the demo vault
+
+`https://mnaoumov.dev/obsidian-frontmatter-markdown-links/` is built from `demo-vault/` by `npm run docs:build` (`buildPluginDocsSite` from `@mnaoumov/obsidian-dev-toolkit/docs-site/plugin-docs-site`, configured in `scripts/docs-site-config.ts`), and deployed by `.github/workflows/build-pages.yml` on each release or a dispatch on `main`. A numbered vault-root note becomes `guides/<slug>/` with its number dropped (`02 Backlinks.md` is `guides/backlinks/`), `00 Start.md` is the home page, and other notes are pages under `vault/`. Renaming a numbered note therefore moves its URL, which the README links to. The generated pages under `docs/src/content/docs/` are gitignored.
