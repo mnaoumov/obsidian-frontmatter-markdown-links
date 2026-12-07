@@ -1,8 +1,15 @@
 {
   "name": "frontmatter-markdown-links",
   "version": "3.1.2",
-  "description": "Adds support for markdown links in frontmatter",
-  "keywords": [],
+  "description": "Adds support for markdown links in properties (frontmatter)",
+  "keywords": [
+    "obsidian",
+    "obsidian-plugin",
+    "properties",
+    "frontmatter",
+    "markdown-links",
+    "wikilinks"
+  ],
   "homepage": "https://github.com/mnaoumov/obsidian-frontmatter-markdown-links#readme",
   "bugs": "https://github.com/mnaoumov/obsidian-frontmatter-markdown-links/issues",
   "repository": "git+https://github.com/mnaoumov/obsidian-frontmatter-markdown-links.git",
