@@ -360,12 +360,15 @@ describe('FrontmatterMarkdownLinksComponent', () => {
   describe('onload lifecycle', () => {
     interface LifecycleApp {
       readonly app: App;
+      readonly finishMetadataCacheIndexing: () => void;
       readonly metadataCacheOn: ReturnType<typeof vi.fn>;
       readonly registerEditorExtension: EditorExtensionRegistrar['registerEditorExtension'];
       readonly synchronize: ReturnType<typeof vi.fn>;
     }
 
-    function createLifecycleApp(): LifecycleApp {
+    function createLifecycleApp(isMetadataCacheIndexing = false): LifecycleApp {
+      let isCacheClean = !isMetadataCacheIndexing;
+      const cleanCacheCallbacks: (() => void)[] = [];
       const metadataCacheOn = vi.fn().mockReturnValue({});
       const registerEditorExtension = vi.fn<EditorExtensionRegistrar['registerEditorExtension']>();
       const synchronize = vi.fn();
@@ -383,7 +386,12 @@ describe('FrontmatterMarkdownLinksComponent', () => {
         },
         metadataCache: {
           getCache: vi.fn().mockReturnValue(null),
+          initialized: true,
+          isCacheClean: vi.fn(() => isCacheClean),
           on: metadataCacheOn,
+          onCleanCache: vi.fn((callback: () => void) => {
+            cleanCacheCallbacks.push(callback);
+          }),
           resolvedLinks: {},
           resolveLinks: vi.fn(),
           trigger: vi.fn(),
@@ -398,7 +406,7 @@ describe('FrontmatterMarkdownLinksComponent', () => {
         vault: {
           getFileByPath: vi.fn().mockReturnValue(null),
           // A realistic vault has at least one markdown file.
-          // The real onLayoutReady load path then reaches `patchBasesNote`'s normal branch.
+          // The real onMetadataCacheReady load path then reaches `patchBasesNote`'s normal branch.
           // (The temp-file `vault.create` fallback is covered in the `patchBasesNote` describe block.)
           getMarkdownFiles: vi.fn().mockReturnValue([makeTFile('existing.md')]),
           on: vi.fn().mockReturnValue({}),
@@ -419,7 +427,14 @@ describe('FrontmatterMarkdownLinksComponent', () => {
         }
       });
 
-      return { app, metadataCacheOn, registerEditorExtension, synchronize };
+      function finishMetadataCacheIndexing(): void {
+        isCacheClean = true;
+        for (const callback of cleanCacheCallbacks.splice(0)) {
+          callback();
+        }
+      }
+
+      return { app, finishMetadataCacheIndexing, metadataCacheOn, registerEditorExtension, synchronize };
     }
 
     function createLifecycleComponent(app: App, registrar: EditorExtensionRegistrar): FrontmatterMarkdownLinksComponent {
@@ -489,7 +504,7 @@ describe('FrontmatterMarkdownLinksComponent', () => {
       expect(synchronize).toHaveBeenCalled();
     });
 
-    it('should run onLayoutReady through the real load path and register cache listeners', async () => {
+    it('should run onMetadataCacheReady through the real load path and register cache listeners', async () => {
       vi.useFakeTimers();
       try {
         const { app, metadataCacheOn, registerEditorExtension } = createLifecycleApp();
@@ -497,12 +512,37 @@ describe('FrontmatterMarkdownLinksComponent', () => {
         const component = createLifecycleComponent(app, registrar);
 
         component.load();
-        // `LayoutReadyComponent.onload` schedules the protected `onLayoutReady` via `window.setTimeout(0)`.
+        // `LayoutReadyComponent.onload` schedules layout ready via `window.setTimeout(0)`, then the cache-ready step runs.
         await vi.runAllTimersAsync();
 
-        // `onLayoutReady` registers a metadataCache 'changed' listener.
+        // `onMetadataCacheReady` registers a metadataCache 'changed' listener.
         expect(metadataCacheOn).toHaveBeenCalledWith('changed', expect.any(Function));
         expect(vi.mocked(loop)).toHaveBeenCalled();
+        component.unload();
+      } finally {
+        vi.useRealTimers();
+      }
+    });
+
+    it('should start processing the notes only once the metadata cache has finished indexing', async () => {
+      vi.useFakeTimers();
+      try {
+        const { app, finishMetadataCacheIndexing, metadataCacheOn, registerEditorExtension } = createLifecycleApp(true);
+        const registrar = strictProxy<EditorExtensionRegistrar>({ registerEditorExtension });
+        const component = createLifecycleComponent(app, registrar);
+
+        component.load();
+        await vi.runAllTimersAsync();
+
+        // Layout is ready, but Obsidian is still indexing, so the whole-vault pass must wait.
+        expect(vi.mocked(loop)).not.toHaveBeenCalled();
+        expect(metadataCacheOn).not.toHaveBeenCalled();
+
+        finishMetadataCacheIndexing();
+        await vi.runAllTimersAsync();
+
+        expect(vi.mocked(loop)).toHaveBeenCalled();
+        expect(metadataCacheOn).toHaveBeenCalledWith('changed', expect.any(Function));
         component.unload();
       } finally {
         vi.useRealTimers();
@@ -540,10 +580,10 @@ describe('FrontmatterMarkdownLinksComponent', () => {
           .mockResolvedValue(undefined);
 
         component.load();
-        // `LayoutReadyComponent.onload` schedules the protected `onLayoutReady` via `window.setTimeout(0)`.
+        // `LayoutReadyComponent.onload` schedules layout ready via `window.setTimeout(0)`, then the cache-ready step runs.
         await vi.runAllTimersAsync();
 
-        // `onLayoutReady` registers exactly one metadataCache listener (the 'changed' adapter).
+        // `onMetadataCacheReady` registers exactly one metadataCache listener (the 'changed' adapter).
         const changedHandler = castTo<(file: TFile, data: string, cache: CachedMetadata) => void>(metadataCacheOn.mock.calls[0]?.[1]);
         const tfile = makeTFile('changed.md');
         const cache = castTo<CachedMetadata>({});
@@ -558,7 +598,7 @@ describe('FrontmatterMarkdownLinksComponent', () => {
       }
     });
 
-    it('should patch the bases note during onLayoutReady', async () => {
+    it('should patch the bases note during onMetadataCacheReady', async () => {
       vi.useFakeTimers();
       try {
         const { app, registerEditorExtension } = createLifecycleApp();

@@ -9,7 +9,7 @@ import type {
 } from 'obsidian';
 
 import { AllWindowsEventComponent } from '@mnaoumov/obsidian-lib/components/all-windows-event-component';
-import { LayoutReadyComponent } from '@mnaoumov/obsidian-lib/components/layout-ready-component';
+import { MetadataCacheReadyComponent } from '@mnaoumov/obsidian-lib/components/metadata-cache-ready-component';
 import { loop } from '@mnaoumov/obsidian-lib/loop';
 import { getCacheSafe } from '@mnaoumov/obsidian-lib/metadata-cache';
 import { parseFrontmatterLinks } from '@mnaoumov/obsidian-lib/parse-link';
@@ -80,7 +80,7 @@ interface FrontmatterMarkdownLinksComponentProcessFrontmatterLinksParams {
   readonly file: TFile;
 }
 
-export class FrontmatterMarkdownLinksComponent extends LayoutReadyComponent {
+export class FrontmatterMarkdownLinksComponent extends MetadataCacheReadyComponent {
   private readonly abortSignalComponent: AbortSignalComponent;
   private readonly currentlyProcessingFiles = new Set<string>();
   private readonly editorExtensionRegistrar: EditorExtensionRegistrar;
@@ -144,7 +144,7 @@ export class FrontmatterMarkdownLinksComponent extends LayoutReadyComponent {
     this.refreshMarkdownViews();
   }
 
-  protected override async onLayoutReady(): Promise<void> {
+  protected override async onMetadataCacheReady(): Promise<void> {
     await this.processAllNotes();
     // The plugin can be turned off while the notes are still being processed. Whatever is registered on an
     // unloaded component is never unregistered, so a `changed` handler added now would outlive the plugin
@@ -317,7 +317,6 @@ export class FrontmatterMarkdownLinksComponent extends LayoutReadyComponent {
   private async patchBasesNote(): Promise<void> {
     const basesContextCtor = getBasesContextConstructor(this.app);
 
-    // eslint-disable-next-line obsidian-dev-toolkit/no-vault-walk-before-metadata-cache-ready -- Takes any one note as the Bases context host to reach its prototype; it reads no metadata cache, and patching later would miss Bases views opened at startup.
     let mdFile = this.app.vault.getMarkdownFiles()[0];
     let shouldDeleteMdFile = false;
     if (!mdFile) {
