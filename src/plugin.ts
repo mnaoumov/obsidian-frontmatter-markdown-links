@@ -52,6 +52,7 @@ export class Plugin extends PluginBase {
 
     this.addChild(
       new PluginSettingsTabComponent({
+        gitHubRepo: 'mnaoumov/obsidian-frontmatter-markdown-links',
         plugin: this,
         pluginSettingsTab: new PluginSettingsTab({
           plugin: this,
