@@ -92,10 +92,10 @@ beforeAll(async () => {
     poll({ app }): boolean {
       return app.vault.getFileByPath('Prologue.md') !== null;
     },
-    async start({ app }): Promise<void> {
+    async start({ app, lib: { useVaultConfig } }): Promise<void> {
       // The properties panel is the subject, so it has to be in the document rather than in a side pane.
-      app.vault.setConfig('propertiesInDocument', 'visible');
-      app.vault.setConfig('showInlineTitle', false);
+      // Set through the harness rather than `vault.setConfig`, so a late `vault.reloadConfig` cannot undo it.
+      await useVaultConfig({ values: { propertiesInDocument: 'visible', showInlineTitle: false } });
       app.updateInlineTitleDisplay();
       app.workspace.leftSplit.collapse();
       await app.internalPlugins.getPluginById('backlink')?.enable();

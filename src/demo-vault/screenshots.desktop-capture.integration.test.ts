@@ -84,7 +84,7 @@ beforeAll(async () => {
   await applyObsidianTheme({ theme: 'dark', vaultPath: vaultPath() });
 
   await evalInObsidian({
-    async callback({ app, lib: { waitUntil }, sourceNotePath }) {
+    async callback({ app, lib: { useVaultConfig, waitUntil }, sourceNotePath }) {
       /*
        * Under the transport's ~30s per-closure cap, not at it. At 30_000 this ceiling was unreachable: the
        * whole eval is killed at the cap first, and reported as a bare transport timeout naming the harness
@@ -101,12 +101,11 @@ beforeAll(async () => {
       });
 
       // The properties panel is the subject, so it has to be in the document
-      // rather than tucked into a side pane.
-      app.vault.setConfig('propertiesInDocument', 'visible');
+      // rather than tucked into a side pane. Set through the harness rather than
+      // `vault.setConfig`, so a late `vault.reloadConfig` cannot undo it before the shots.
+      await useVaultConfig({ values: { propertiesInDocument: 'visible', showInlineTitle: false } });
 
       app.workspace.leftSplit.collapse();
-
-      app.vault.setConfig('showInlineTitle', false);
       app.updateInlineTitleDisplay();
 
       await sleep(SETTLE_DELAY_IN_MILLISECONDS);
