@@ -69,7 +69,7 @@ beforeAll(async () => {
   await vault.syncToDevice();
 
   await evalInObsidian({
-    async callback({ app, fontSizeInPixels, lib: { waitUntil }, sourceNotePath }) {
+    async callback({ app, fontSizeInPixels, lib: { useVaultConfig, waitUntil }, sourceNotePath }) {
       // A closure runs inside ONE Appium execute/sync call, which WebDriver caps
       // around 30s, so every wait in here stays comfortably under it.
       const SETTLE_TIMEOUT_IN_MILLISECONDS = 15_000;
@@ -84,13 +84,12 @@ beforeAll(async () => {
       });
 
       // The properties panel is the subject, so it has to be in the document
-      // rather than tucked into a side pane.
-      app.vault.setConfig('propertiesInDocument', 'visible');
-
-      app.vault.setConfig('baseFontSize', fontSizeInPixels);
+      // rather than tucked into a side pane. Set through the harness rather than
+      // `vault.setConfig`, so a late `vault.reloadConfig` cannot undo it before the shots.
+      await useVaultConfig({
+        values: { baseFontSize: fontSizeInPixels, propertiesInDocument: 'visible', showInlineTitle: false }
+      });
       app.updateFontSize();
-
-      app.vault.setConfig('showInlineTitle', false);
       app.updateInlineTitleDisplay();
 
       await sleep(SETTLE_DELAY_IN_MILLISECONDS);

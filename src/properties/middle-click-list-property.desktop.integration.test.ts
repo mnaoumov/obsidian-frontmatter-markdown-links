@@ -2,6 +2,7 @@ import type {
   MarkdownView,
   WorkspaceLeaf
 } from 'obsidian';
+import type { VaultConfigOverride } from 'obsidian-integration-testing';
 
 import {
   ContextId,
@@ -20,7 +21,7 @@ const vault = getTemporaryVault();
 
 interface Context {
   // eslint-disable-next-line typescript-dev-toolkit/readonly-interface-members -- The test fixture reassigns this member during setup or scenario changes.
-  previousFocusNewTab: unknown;
+  focusNewTabOverride: VaultConfigOverride;
   // eslint-disable-next-line typescript-dev-toolkit/readonly-interface-members -- The test fixture reassigns this member during setup or scenario changes.
   sourceLeaf: WorkspaceLeaf;
 }
@@ -39,12 +40,11 @@ Linking:
   });
 
   await evalInObsidian({
-    callback: async ({ app, context }) => {
+    callback: async ({ app, context, lib: { useVaultConfig } }) => {
       // "Always focus new tabs" off is part of the reported reproduction. With it off the duplicate
       // background tab is created and stays, so the leaf count reflects every open.
       // The desktop project runs every suite in one Obsidian, so afterAll puts the old value back.
-      context.previousFocusNewTab = app.vault.getConfig('focusNewTab');
-      app.vault.setConfig('focusNewTab', false);
+      context.focusNewTabOverride = await useVaultConfig({ values: { focusNewTab: false } });
 
       const sourceFile = app.vault.getFileByPath('source.md');
       if (!sourceFile) {
@@ -65,8 +65,8 @@ Linking:
 
 afterAll(async () => {
   await evalInObsidian({
-    callback: ({ app, context }) => {
-      app.vault.setConfig('focusNewTab', context.previousFocusNewTab);
+    callback: async ({ context }) => {
+      await context.focusNewTabOverride.restore();
     },
     contextId,
     vaultPath: vault.path

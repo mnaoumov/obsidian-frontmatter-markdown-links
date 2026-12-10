@@ -56,7 +56,7 @@ withComment: "[commented](<quoting-target.md>)" # a trailing comment
 describe('a frontmatter link survives every YAML quoting spelling of its value', () => {
   it('should render the same link whether or not the value escapes its quotes', async () => {
     const result = await evalInObsidian({
-      async callback({ app, lib: { waitUntil }, RENDER_SETTLE_IN_MS: settleMs }) {
+      async callback({ app, lib: { waitUntil, withVaultConfig }, RENDER_SETTLE_IN_MS: settleMs }) {
         const sourceFile = app.vault.getFileByPath('quoting-source.md');
         if (!sourceFile) {
           throw new Error('quoting-source.md not found');
@@ -91,16 +91,18 @@ describe('a frontmatter link survives every YAML quoting spelling of its value',
         // reader actually sees can be read back. It only reaches the frontmatter when properties are
         // shown as source; with the default setting the properties panel renders them instead, and
         // that panel reads the PARSED value, where no quoting difference survives.
-        const previousPropertiesInDocument = app.vault.getConfig('propertiesInDocument');
-        app.vault.setConfig('propertiesInDocument', 'source');
-        await markdownView.setState({ mode: 'source', source: false }, { history: false });
-        await sleep(settleMs);
-
-        const livePreviewTexts = collectByProperty((lineEl) => [...lineEl.querySelectorAll('a')].map((anchorEl) => anchorEl.textContent));
+        // `withVaultConfig` puts the setting back when the callback ends.
+        const livePreviewTexts = await withVaultConfig({
+          async callback() {
+            await markdownView.setState({ mode: 'source', source: false }, { history: false });
+            await sleep(settleMs);
+            return collectByProperty((lineEl) => [...lineEl.querySelectorAll('a')].map((anchorEl) => anchorEl.textContent));
+          },
+          values: { propertiesInDocument: 'source' }
+        });
 
         // Leave the workspace as it was found. Suites that count open leaves run in the same live
         // Obsidian, so a leaked tab fails THEM rather than this one.
-        app.vault.setConfig('propertiesInDocument', previousPropertiesInDocument);
         leaf.detach();
         return { livePreviewTexts, sourceModeTargets };
 
