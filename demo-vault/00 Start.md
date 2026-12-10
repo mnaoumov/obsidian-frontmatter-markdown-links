@@ -1,6 +1,6 @@
 # Start here
 
-Welcome to the [Frontmatter Markdown Links](https://github.com/mnaoumov/obsidian-frontmatter-markdown-links/) demo vault. Current Obsidian already treats a property whose whole value is ONE link - `[[wikilink]]` or `[text](note.md)` - as a real link. `Frontmatter Markdown Links` covers what it still leaves as text: a property value holding **several links**, wikilinks and markdown links mixed, and every link in the frontmatter while you edit in `Source mode`. Those become real, clickable, resolvable links that also count as backlinks.
+Welcome to the [Frontmatter Markdown Links](https://github.com/mnaoumov/obsidian-frontmatter-markdown-links/) demo vault. Current Obsidian already treats a property whose whole value is ONE link - `[[wikilink]]` or `[text](note.md)` - as a real link. `Frontmatter Markdown Links` covers what it still leaves as text: a property value holding **several links**, wikilinks and markdown links mixed, and every link in the properties (the YAML frontmatter at the top of the note) while you edit in `Source mode`. Those become real, clickable, resolvable links that also count as backlinks.
 
 Long-requested on the Obsidian forum, for both [internal](https://forum.obsidian.md/t/properties-support-external-markdown-links/76918) and [external](https://forum.obsidian.md/t/properties-support-internal-markdown-links/63825/) links.
 

@@ -377,7 +377,7 @@ export class FrontmatterMarkdownLinksComponent extends MetadataCacheReadyCompone
 
     await loop({
       abortSignal: this.abortSignalComponent.abortSignal,
-      buildNoticeMessage: ({ item, iterationString }) => `Processing frontmatter links ${iterationString} - ${item.path}`,
+      buildNoticeMessage: ({ item, iterationString }) => `Processing property links ${iterationString} - ${item.path}`,
       items: getMarkdownFilesSorted(this.app),
       pluginNoticeComponent: this.pluginNoticeComponent,
       processItem: async (note) => {

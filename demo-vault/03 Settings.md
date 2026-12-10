@@ -10,13 +10,13 @@ Open **Settings -> Community plugins -> `Frontmatter Markdown Links`** to config
 ## Cache sharing
 
 1. `shouldShareCache`
-   1. disabled by default. Enable it on each device to share optional frontmatter cache seeds, then reload the plugin. A device validates the parser version, payload and each local file's size, modification time and content hash before reuse. Missing, changed or incompatible files are rebuilt normally; sharing is never required for links to work.
+   1. disabled by default. Enable it on each device to share optional property link cache seeds, then reload the plugin. A device validates the parser version, payload and each local file's size, modification time and content hash before reuse. Missing, changed or incompatible files are rebuilt normally; sharing is never required for links to work.
 2. `cacheSharingFolder`
    1. defaults to `Plugin data`. Choose a non-dot vault folder, then reload the plugin. Seeds are Markdown files, so Obsidian Sync carries them with its default file types. Publication runs once, one minute after startup, rather than on every edit. A later restart can refresh the seed.
 
 Add the chosen folder to Obsidian's **Excluded files** if you want it hidden from search, graph and the quick switcher. Exclusion still permits metadata parsing. The plugin never changes vault-wide exclusions for you.
 
-The working cache remains device-local in IndexedDB. Upgrading imports the old cache once; deleting notes later does not import them again. Seed files contain derived frontmatter links and original property text, so share them only with the same people who can read the vault. You can remove the shared seed folder at any time; the local rebuild path remains available.
+The working cache remains device-local in IndexedDB. Upgrading imports the old cache once; deleting notes later does not import them again. Seed files contain derived property links and original property text, so share them only with the same people who can read the vault. You can remove the shared seed folder at any time; the local rebuild path remains available.
 
 ## Renames moved to another plugin
 
