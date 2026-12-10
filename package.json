@@ -1,6 +1,6 @@
 {
   "name": "frontmatter-markdown-links",
-  "version": "3.1.2",
+  "version": "3.2.0",
   "description": "Adds support for markdown links in properties (frontmatter)",
   "keywords": [
     "obsidian",

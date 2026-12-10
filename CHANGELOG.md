@@ -1,5 +1,33 @@
 # CHANGELOG
 
+## 3.2.0
+
+This release has 1 new feature, 2 fixes, 1 improvement and 8 documentation changes. 11 maintenance commits (tests, build, CI, refactoring, dependencies) are not listed.
+
+### New
+
+- **settings:** link the update notice straight to the repository changelog
+
+### Fixed
+
+- say properties instead of frontmatter in user-facing text
+- **deps:** float @mnaoumov/typescript-dev-toolkit to ^11.1.2
+
+### Improved
+
+- start the frontmatter link index once the metadata cache is ready
+
+### Documentation
+
+- **readme:** move to the four-audience shape with the multi-link film as hero
+- build the documentation site from the demo vault
+- say properties in the plugin description and README
+- **readme:** add the missing comma to the Debugging section
+- write bare command names as code
+- write command names as one code span
+- refresh the See also section
+- say the Open demo vault command is desktop-only
+
 ## 3.1.2
 
 This release has 3 documentation changes. 4 maintenance commits (tests, build, CI, refactoring, dependencies) are not listed.
