@@ -54,19 +54,17 @@
     "@microsoft/eslint-plugin-sdl": {
       "eslint-plugin-n": "^17.24.0"
     },
-    "@puppeteer/browsers": "^3.2.7",
+    "@puppeteer/browsers": "^3.3.2",
+    "css-what": "^8.1.0",
     "deepmerge-ts": "^8.0.2",
     "eslint": "$eslint",
-    "eslint-plugin-tsdoc": {
-      "minimatch": "^11.0.5"
-    },
-    "glob": "^14.0.6",
+    "glob": "^15.0.3",
     "katex": "^0.19.1",
     "typescript": "6.0.3"
   },
   "dependencies": {
     "@mnaoumov/obsidian-lib": "^13.2.0",
-    "@mnaoumov/typescript-lib": "^4.1.0"
+    "@mnaoumov/typescript-lib": "^4.2.0"
   },
   "devDependencies": {
     "@astrojs/markdown-satteri": "^0.4.10",
@@ -75,10 +73,10 @@
     "@codemirror/state": "6.7.6",
     "@codemirror/view": "6.43.13",
     "@commitlint/cli": "^21.3.0",
-    "@mnaoumov/obsidian-dev-toolkit": "^14.1.0",
-    "@mnaoumov/typescript-dev-toolkit": "^13.2.0",
+    "@mnaoumov/obsidian-dev-toolkit": "^15.2.0",
+    "@mnaoumov/typescript-dev-toolkit": "^14.1.2",
     "@mnaoumov/typescript-test-toolkit": "^1.2.0",
-    "@obsidian-typings/obsidian-public-latest": "^6.65.0",
+    "@obsidian-typings/obsidian-public-latest": "^6.66.0",
     "@resvg/resvg-js": "^2.6.2",
     "@total-typescript/ts-reset": "^0.6.1",
     "@tsconfig/strictest": "^2.0.9",
@@ -89,13 +87,13 @@
     "czg": "^1.14.1",
     "dedent": "^1.7.2",
     "eslint": "^10.16.0",
-    "fake-indexeddb": "^6.2.8",
+    "fake-indexeddb": "^6.2.9",
     "husky": "^9.1.7",
     "jiti": "^2.7.0",
     "jsdom": "^31.0.1",
     "nano-staged": "^1.0.2",
     "obsidian": "^1.16.0",
-    "obsidian-integration-testing": "^18.3.0",
+    "obsidian-integration-testing": "18.4.0",
     "obsidian-test-mocks": "^8.2.0",
     "satori": "^0.64.3",
     "satteri": "^0.11.7",

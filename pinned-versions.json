@@ -46,19 +46,19 @@
       "expect": "^2.2.0",
       "manualCheck": "The check reads @wdio/utils's own declared range, not a version, because that range is what makes the override necessary. When it moves to ^3 or later, @wdio/utils no longer pulls extract-zip on its own and this override can be deleted along with this entry. A `require('@wdio/utils/package.json')` check would not work - its exports map does not expose package.json - hence the readFileSync form, which resolves relative to the package root the sweep runs from."
     },
+    "css-what": {
+      "section": "overrides",
+      "why": "Clears GHSA-4x64-245j-54h4, GHSA-2xp8-p559-r942 and GHSA-9j36-46c5-8qff (css-what <8.1.0, patched in 8.1.0). Reached only through dev tooling: astro -> svgo (and its css-select 6), which declare css-what ^7.0.0, and obsidian-integration-testing -> webdriverio -> cheerio -> cheerio-select (and its css-select 5.2.2), which declare css-what ^6.1.0. No direct bump gets there. 8.x is ESM-only, which the CommonJS css-select 5 loads through require(esm) on the Node this repo runs (26). Probed 2026-12-09: cheerio selection (child, class, id, :first-child, :not) and svgo inlineStyles give the expected results on 8.1.0. NEVER take the npm audit fix --force remedy: it downgrades astro and obsidian-integration-testing.",
+      "check": "node -e \"const fs=require('node:fs');for(const p of ['svgo','cheerio-select'])console.log(JSON.parse(fs.readFileSync('node_modules/'+p+'/package.json','utf8')).dependencies['css-what'])\"",
+      "expect": "^7.0.0\n^6.1.0",
+      "manualCheck": "Remove the override when svgo and cheerio-select both declare css-what ^8.1.0 or later. Re-run npm audit, docs:build and the integration suites."
+    },
     "deepmerge-ts": {
       "section": "overrides",
       "why": "Clears GHSA-ggr8-5vv4-36mx (deepmerge-ts stack exhaustion when merging recursive object graphs), patched in 8.0.0. Reached only transitively, through webdriverio -> @wdio/config / @wdio/utils / webdriver, and no direct bump gets there: every wdio package still declares deepmerge-ts@^7.0.3, the newest release included. NEVER take the `npm audit fix --force` remedy: it downgrades obsidian-integration-testing from 10.x to 1.1.2. The forced major is safe for these consumers. 8.0.0 breaks by renaming the mergeInfo system and aligning the customization shorthand, and a scan of the whole installed tree found only two bindings in use, `deepmerge` and `deepmergeCustom`. Both `deepmergeCustom` shapes present were run against 7.1.6 and 8.0.1 and produce identical output: @wdio/config's `mergeArrays` handler, which reads `meta.key` and returns `utils.actions.defaultMerge`, and webdriver's `deepmergeCustom({ mergeArrays: false })`.",
       "check": "node -e \"const fs=require('node:fs');process.stdout.write(JSON.parse(fs.readFileSync('node_modules/@wdio/utils/package.json','utf8')).dependencies['deepmerge-ts'])\"",
       "expect": "^7.0.3",
       "manualCheck": "The check reads the range @wdio/utils declares, not a version, because that range is what forces the override. When it moves to ^8 or later the override and this entry can both go. Before lifting it, re-run the deepmergeCustom probe rather than trusting the range alone: @wdio/config passes a handler that reads `meta.key`, and that is precisely the API 8.0.0 renamed, so a regression there would be silent rather than a crash."
-    },
-    "eslint-plugin-tsdoc": {
-      "section": "overrides",
-      "why": "Scoped override: forces minimatch ^11.0.5 under eslint-plugin-tsdoc only, to clear GHSA-g3hv-75wg-m249 (minimatch ReDoS, >=7.0.0 <11.0.1). eslint-plugin-tsdoc 0.5.4 pins @typescript-eslint/utils ~8.56.0, whose typescript-estree 8.56.1 keeps minimatch 10. It is safe because typescript-estree 8.56 only calls minimatch(filePath, pattern, { dot: true }), which minimatch 11 keeps. Dev-only: lint tooling, never shipped in main.js.",
-      "check": "node -e \"const fs=require('node:fs');process.stdout.write(JSON.parse(fs.readFileSync('node_modules/eslint-plugin-tsdoc/package.json','utf8')).dependencies['@typescript-eslint/utils'])\"",
-      "expect": "~8.56.0",
-      "manualCheck": "Remove the override when eslint-plugin-tsdoc admits @typescript-eslint/utils 8.73 or later (whose typescript-estree takes minimatch 11). Re-run npm audit and lint."
     },
     "glob": {
       "section": "overrides",
@@ -73,6 +73,13 @@
       "check": "node -e \"const fs=require('node:fs');process.stdout.write(JSON.parse(fs.readFileSync('node_modules/micromark-extension-math/package.json','utf8')).dependencies.katex)\"",
       "expect": "^0.16.0",
       "manualCheck": "The check reads the range micromark-extension-math declares. When it admits 0.18.2 or later the override and this entry can both go."
+    },
+    "obsidian-integration-testing": {
+      "section": "devDependencies",
+      "why": "Held on 18: obsidian-integration-testing 19.0.0 is out, but @mnaoumov/obsidian-dev-toolkit (15.2.0) declares the optional peer obsidian-integration-testing ^17.8.0 || ^18.0.0, so a caret range floats to 19 and npm refuses to resolve the tree (a peer conflict). 18.4.0 is the newest 18.x.",
+      "check": "node -e \"const fs=require('node:fs');process.stdout.write(JSON.parse(fs.readFileSync('node_modules/@mnaoumov/obsidian-dev-toolkit/package.json','utf8')).peerDependencies['obsidian-integration-testing'])\"",
+      "expect": "^17.8.0 || ^18.0.0",
+      "manualCheck": "When the toolkit peer range admits ^19, put back a caret range (^19.0.0), delete this entry, and re-run the integration tests."
     },
     "typescript": {
       "section": "overrides",
