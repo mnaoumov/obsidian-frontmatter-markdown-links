@@ -10,12 +10,12 @@ quotedAlias: "[A \"quoted\" alias](<Targets/Second target.md>)"
 ---
 # Frontmatter markdown links
 
-`Frontmatter Markdown Links` makes **markdown-style links** written in frontmatter real, clickable, resolvable links - in every mode: `Source mode`, `Live Preview`, and `Reading`.
+`Frontmatter Markdown Links` makes **markdown-style links** written in properties (the YAML frontmatter at the top of the note) real, clickable, resolvable links - in every mode: `Source mode`, `Live Preview`, and `Reading`.
 
 Current Obsidian already draws a property whose whole value is ONE link as a link, markdown or wiki. What it still does not do is the two things below, and they are what the plugin adds:
 
 - **Several links inside one value.** Obsidian draws the whole value as a single link with mangled text; the plugin draws each link on its own, with the text between them kept as text.
-- **Links in `Source mode`.** There the frontmatter is raw YAML, and Obsidian leaves every value in it as plain text; the plugin makes each link in it clickable.
+- **Links in `Source mode`.** There the properties are raw YAML, and Obsidian leaves every value in it as plain text; the plugin makes each link in it clickable.
 
 Open this note's **properties** (the panel at the top) and look at each value:
 
@@ -52,7 +52,7 @@ await require('/demoSetup.ts').enablePlugin(app, 'Plugin on. multipleLinks shows
 
 Manual equivalent for both: toggle `Frontmatter Markdown Links` in **Settings -> Community plugins**. The properties panel redraws by itself.
 
-**Step 2.** Open this note again in `Source mode`, in a split beside this one, so its frontmatter shows as raw YAML. Every link value there is underlined:
+**Step 2.** Open this note again in `Source mode`, in a split beside this one, so its properties show as raw YAML. Every link value there is underlined:
 
 ```code-button
 ---

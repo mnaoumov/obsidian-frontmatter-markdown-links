@@ -118,6 +118,6 @@ function createSuggestionReason(pluginName: string): DocumentFragment {
     appendCodeBlock(fragment, pluginName);
     fragment.appendText(' no longer handles renames itself. Without ');
     appendCodeBlock(fragment, ADVANCED_RENAME_AND_DELETE_HANDLER_PLUGIN_NAME);
-    fragment.appendText(', Obsidian\'s own link update runs instead, and it can ruin some of your frontmatter links.');
+    fragment.appendText(', Obsidian\'s own link update runs instead, and it can ruin some of your property links.');
   });
 }

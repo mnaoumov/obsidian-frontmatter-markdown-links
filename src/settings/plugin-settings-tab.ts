@@ -46,8 +46,8 @@ export class PluginSettingsTab extends PluginSettingsTabBase<PluginSettings> {
         }
       }),
       this.settingEx({
-        desc: 'Share validated cache seeds with other devices. Optional; takes effect after reloading the plugin.',
-        name: 'Share frontmatter cache',
+        desc: 'Share validated seeds of the property (frontmatter) link cache with other devices. Optional; takes effect after reloading the plugin.',
+        name: 'Share property link cache',
         render: (setting) => {
           setting.addToggle((toggle) => {
             this.bind({ propertyName: 'shouldShareCache', valueComponent: toggle });

@@ -30,7 +30,7 @@ The documentation is an interactive demo vault, with buttons that turn the plugi
 
 ### Several links in one property
 
-Obsidian treats a property whose whole value is one link as a link, but draws a value holding several links as one broken link. This plugin draws each link in it on its own, with the text between them kept as text. In Source mode, where Obsidian leaves the frontmatter as plain YAML, it makes every link clickable too.
+Obsidian treats a property whose whole value is one link as a link, but draws a value holding several links as one broken link. This plugin draws each link in it on its own, with the text between them kept as text. In Source mode, where Obsidian leaves the properties (the YAML frontmatter at the top of the note) as plain YAML, it makes every link clickable too.
 
 <!-- markdownlint-disable MD033 -->
 
@@ -68,7 +68,7 @@ More: [Settings](https://mnaoumov.dev/obsidian-frontmatter-markdown-links/guides
 
 - [Documentation](https://mnaoumov.dev/obsidian-frontmatter-markdown-links/): the demo vault as a website, one guide per feature.
 - [Frontmatter markdown links](https://mnaoumov.dev/obsidian-frontmatter-markdown-links/guides/frontmatter-markdown-links/): every link form the plugin understands, quoting and lists.
-- [Backlinks](https://mnaoumov.dev/obsidian-frontmatter-markdown-links/guides/backlinks/): which frontmatter links count as backlinks, and why.
+- [Backlinks](https://mnaoumov.dev/obsidian-frontmatter-markdown-links/guides/backlinks/): which property links count as backlinks, and why.
 - [Settings](https://mnaoumov.dev/obsidian-frontmatter-markdown-links/guides/settings/): every option, cache sharing, and where rename handling went.
 - [Debugging](https://mnaoumov.dev/obsidian-lib/guides/debugging/): debug messages for this plugin (id: `frontmatter-markdown-links`) are hidden by default.
 - [Changelog](https://github.com/mnaoumov/obsidian-frontmatter-markdown-links/blob/HEAD/CHANGELOG.md)
@@ -81,8 +81,8 @@ More: [Settings](https://mnaoumov.dev/obsidian-frontmatter-markdown-links/guides
 
 | Plugin | Features | How `Frontmatter Markdown Links` differs |
 | --- | --- | --- |
-| [`Frontmatter Link Repair`](https://community.obsidian.md/plugins/frontmatter-link-repair) | Finds unquoted frontmatter wikilinks; previews and applies quoting rewrites; keeps restore copies | Complementary to `Frontmatter Link Repair`: makes frontmatter links work as written, without rewriting note text |
-| [`Frontmatter Links`](https://github.com/Trikzon/obsidian-frontmatter-links) | Archived and unlisted; renders frontmatter links in the editor; optional hidden quotes; graph toggle | Supersedes `Frontmatter Links`: covers its link rendering; adds: each link of a multi-link value on its own; the Properties panel and Bases |
+| [`Frontmatter Link Repair`](https://community.obsidian.md/plugins/frontmatter-link-repair) | Finds unquoted wikilinks in properties; previews and applies quoting rewrites; keeps restore copies | Complementary to `Frontmatter Link Repair`: makes property links work as written, without rewriting note text |
+| [`Frontmatter Links`](https://github.com/Trikzon/obsidian-frontmatter-links) | Archived and unlisted; renders property links in the editor; optional hidden quotes; graph toggle | Supersedes `Frontmatter Links`: covers its link rendering; adds: each link of a multi-link value on its own; the Properties panel and Bases |
 
 Last searched for similar plugins on 2026-11-27.
 

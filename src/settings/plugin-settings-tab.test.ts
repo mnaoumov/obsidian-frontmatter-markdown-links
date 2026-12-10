@@ -49,7 +49,7 @@ describe('PluginSettingsTab', () => {
   it('should declare the suggestion banner row first and the initialization toggle after it', () => {
     const tab = createTab();
 
-    expect(settingNames(tab)).toEqual(['', 'Should show initialization notice', 'Share frontmatter cache', 'Cache sharing folder']);
+    expect(settingNames(tab)).toEqual(['', 'Should show initialization notice', 'Share property link cache', 'Cache sharing folder']);
   });
 
   it('should keep the banner row out of the settings search', () => {
