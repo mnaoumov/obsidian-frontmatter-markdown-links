@@ -515,7 +515,11 @@ This release has 2 other changes.
 
 ## 2.5.8
 
-Deploy
+This release has 1 fix. It publishes the change tagged as 2.5.7, which never got a `GitHub` release of its own.
+
+### Fixed
+
+- set the display text of frontmatter links, so they no longer conflict with Strange New Worlds (#20)
 
 ## 2.5.7
 
