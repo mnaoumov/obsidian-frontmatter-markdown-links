@@ -23,6 +23,8 @@ concurrency:
   cancel-in-progress: false
 
 permissions:
+  # Lets the release workflow (toolkit 16.2.0 and later) start build-pages.yml, which a release cut on CI does not trigger.
+  actions: write
   contents: write
   id-token: write
   attestations: write
