@@ -241,7 +241,7 @@ This release has 1 fix.
 
 ### Fixed
 
-- \[BUG\] On installation the following error was (#36)
+- \[BUG\] On installation the following error was ([#36](https://github.com/mnaoumov/obsidian-frontmatter-markdown-links/issues/36))
 
 ## 2.7.0
 
@@ -370,7 +370,7 @@ This release has 1 fix. 2 maintenance commits (tests, build, CI, refactoring, de
 
 ### Fixed
 
-- keep the spaces around links in Bases cells (#24)
+- keep the spaces around links in Bases cells ([#24](https://github.com/mnaoumov/obsidian-frontmatter-markdown-links/issues/24))
 
 ## 2.6.17
 
@@ -428,7 +428,7 @@ This release has 2 other changes.
 ### Other changes
 
 - Preserve whitespace
-- Don't add base class to combined list value (#23)
+- Don't add base class to combined list value ([#23](https://github.com/mnaoumov/obsidian-frontmatter-markdown-links/issues/23))
 
 ## 2.6.9
 
@@ -452,7 +452,7 @@ This release has 2 other changes.
 
 ### Other changes
 
-- Don't transform raw external link (#22)
+- Don't transform raw external link ([#22](https://github.com/mnaoumov/obsidian-frontmatter-markdown-links/issues/22))
 - Patch bases without temp files
 
 ## 2.6.6
@@ -485,7 +485,7 @@ This release has 1 other change.
 
 ### Other changes
 
-- Fix double icon for external-link (#21)
+- Fix double icon for external-link ([#21](https://github.com/mnaoumov/obsidian-frontmatter-markdown-links/issues/21))
 
 ## 2.6.2
 
@@ -493,7 +493,7 @@ This release has 2 other changes.
 
 ### Other changes
 
-- Wrap list links in span and add parent classes (#20)
+- Wrap list links in span and add parent classes ([#20](https://github.com/mnaoumov/obsidian-frontmatter-markdown-links/issues/20))
 - Handle clicks using parent element data
 
 ## 2.6.1
@@ -510,7 +510,7 @@ This release has 2 other changes.
 
 ### Other changes
 
-- Patch bases cards (#18)
+- Patch bases cards ([#18](https://github.com/mnaoumov/obsidian-frontmatter-markdown-links/issues/18))
 - Transform subpath urls
 
 ## 2.5.8
@@ -519,7 +519,7 @@ This release has 1 fix. It publishes the change tagged as 2.5.7, which never got
 
 ### Fixed
 
-- set the display text of frontmatter links, so they no longer conflict with Strange New Worlds (#20)
+- set the display text of frontmatter links, so they no longer conflict with Strange New Worlds ([#20](https://github.com/mnaoumov/obsidian-frontmatter-markdown-links/issues/20))
 
 ## 2.5.7
 
@@ -527,7 +527,7 @@ This release has 1 other change.
 
 ### Other changes
 
-- Init displayText (#20)
+- Init displayText ([#20](https://github.com/mnaoumov/obsidian-frontmatter-markdown-links/issues/20))
 
 ## 2.5.6
 
@@ -567,7 +567,7 @@ This release has 1 other change.
 
 ### Other changes
 
-- Fix styling of property row lines (#15)
+- Fix styling of property row lines ([#15](https://github.com/mnaoumov/obsidian-frontmatter-markdown-links/issues/15))
 
 ## 2.5.1
 
@@ -575,7 +575,7 @@ This release has 1 other change.
 
 ### Other changes
 
-- Don't nest high-level text prop (#16)
+- Don't nest high-level text prop ([#16](https://github.com/mnaoumov/obsidian-frontmatter-markdown-links/issues/16))
 
 ## 2.5.0
 
@@ -605,7 +605,7 @@ This release has 1 other change.
 
 ### Other changes
 
-- Process blur changes if they are not trimming previous value (#14)
+- Process blur changes if they are not trimming previous value ([#14](https://github.com/mnaoumov/obsidian-frontmatter-markdown-links/issues/14))
 
 ## 2.4.1
 
@@ -621,7 +621,7 @@ This release has 1 other change.
 
 ### Other changes
 
-- \[FR] Support regular text and spaces? (#13)
+- \[FR] Support regular text and spaces? ([#13](https://github.com/mnaoumov/obsidian-frontmatter-markdown-links/issues/13))
 
 ## 2.3.3
 
@@ -629,7 +629,7 @@ This release has 1 other change.
 
 ### Other changes
 
-- Fix selection check logic (#12)
+- Fix selection check logic ([#12](https://github.com/mnaoumov/obsidian-frontmatter-markdown-links/issues/12))
 
 ## 2.3.2
 
@@ -645,7 +645,7 @@ This release has 1 other change.
 
 ### Other changes
 
-- Fix double open (#8)
+- Fix double open ([#8](https://github.com/mnaoumov/obsidian-frontmatter-markdown-links/issues/8))
 
 ## 2.3.0
 
@@ -671,7 +671,7 @@ This release has 1 other change.
 
 ### Other changes
 
-- Update libs (#9)
+- Update libs ([#9](https://github.com/mnaoumov/obsidian-frontmatter-markdown-links/issues/9))
 
 ## 2.1.3
 
