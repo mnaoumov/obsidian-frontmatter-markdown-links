@@ -81,6 +81,13 @@
       "expect": "^17.8.0 || ^18.0.0",
       "manualCheck": "When the toolkit peer range admits ^19, put back a caret range (^19.0.0), delete this entry, and re-run the integration tests."
     },
+    "parse5": {
+      "section": "overrides",
+      "why": "Clears GHSA-wp8c-jm64-5g84 (parse5 >=7.0.0 <8.1.1, denial of service through incorrect low-surrogate pairing, patched in 8.1.1). Reached only through dev tooling: obsidian-integration-testing 18.4 -> webdriverio -> cheerio 1.2.0 (and its parse5-htmlparser2-tree-adapter 7 and parse5-parser-stream 7), which declare parse5 ^7. Even the newest obsidian-integration-testing reaches cheerio 1.2.0, so no direct bump gets there. 8.x is ESM-only; webdriverio loads cheerio as ESM, and cheerio.load parsed a lone-surrogate document under the override.",
+      "check": "node -e \"const fs=require('node:fs');process.stdout.write(JSON.parse(fs.readFileSync('node_modules/cheerio/package.json','utf8')).dependencies.parse5)\"",
+      "expect": "^7.3.0",
+      "manualCheck": "Remove the override when cheerio declares parse5 ^8.1.1 or later, or when obsidian-integration-testing no longer reaches cheerio 1.2. Re-run npm audit and the integration suites."
+    },
     "typescript": {
       "section": "overrides",
       "why": "TypeScript 7 (tsgo) breaks this toolchain: @typescript-eslint's parser crashes on the native API, so type-aware ESLint cannot run on 7. @typescript-eslint peer-requires the range below, so 6.x is the last usable major. Hold until @mnaoumov/typescript-dev-toolkit migrates.",
