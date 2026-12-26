@@ -94,7 +94,10 @@ export class FrontmatterMarkdownLinksComponent extends MetadataCacheReadyCompone
   private seedTimer: null | number = null;
 
   public constructor(params: FrontmatterMarkdownLinksComponentConstructorParams) {
-    super(params.app);
+    super(params.app, {
+      pluginNoticeComponent: params.pluginNoticeComponent,
+      shouldShowIndexingNotice: (): boolean => params.pluginSettingsComponent.settings.shouldShowInitializationNotice
+    });
     this.abortSignalComponent = params.abortSignalComponent;
     this.editorExtensionRegistrar = params.editorExtensionRegistrar;
     this.linkFixer = params.linkFixer;
