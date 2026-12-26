@@ -224,7 +224,7 @@ vi.mock('@mnaoumov/obsidian-lib/vault', async (importOriginal) => {
   return {
     ...actual,
     getMarkdownFilesSorted: vi.fn().mockReturnValue([]),
-    trashSafe: vi.fn().mockResolvedValue(undefined)
+    trashSafe: vi.fn().mockResolvedValue(true)
   };
 });
 
@@ -348,7 +348,7 @@ afterEach(() => {
   mockCacheConstructor.mockImplementation(createMockCacheInstance);
   vi.mocked(getCacheSafe).mockReset().mockResolvedValue(null);
   vi.mocked(getMarkdownFilesSorted).mockReset().mockReturnValue([]);
-  vi.mocked(trashSafe).mockReset().mockResolvedValue(undefined);
+  vi.mocked(trashSafe).mockReset().mockResolvedValue(true);
   vi.mocked(loop).mockReset().mockResolvedValue(undefined);
 });
 
