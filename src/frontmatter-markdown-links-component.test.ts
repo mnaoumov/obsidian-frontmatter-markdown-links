@@ -1,5 +1,8 @@
 import type { AbortSignalComponent } from '@mnaoumov/obsidian-lib/components/abort-signal-component';
-import type { PluginNoticeComponent } from '@mnaoumov/obsidian-lib/components/plugin-notice-component';
+import type {
+  PluginNoticeComponent,
+  PluginNoticeComponentDelayedNotice
+} from '@mnaoumov/obsidian-lib/components/plugin-notice-component';
 import type { EditorExtensionRegistrar } from '@mnaoumov/obsidian-lib/editor-extension-registrar';
 import type {
   App,
@@ -326,7 +329,8 @@ function createMockApp(): App {
 
 function createMockPluginNoticeComponent(): PluginNoticeComponent {
   return strictProxy<PluginNoticeComponent>({
-    showNotice: castTo<PluginNoticeComponent['showNotice']>(vi.fn(() => strictProxy<NoticeOriginal>({ hide: vi.fn(), setMessage: vi.fn() })))
+    showNotice: castTo<PluginNoticeComponent['showNotice']>(vi.fn(() => strictProxy<NoticeOriginal>({ hide: vi.fn(), setMessage: vi.fn() }))),
+    showNoticeAfterDelay: vi.fn(() => strictProxy<PluginNoticeComponentDelayedNotice>({ dispose: vi.fn() }))
   });
 }
 
@@ -437,11 +441,16 @@ describe('FrontmatterMarkdownLinksComponent', () => {
       return { app, finishMetadataCacheIndexing, metadataCacheOn, registerEditorExtension, synchronize };
     }
 
-    function createLifecycleComponent(app: App, registrar: EditorExtensionRegistrar): FrontmatterMarkdownLinksComponent {
+    interface CreateLifecycleComponentOptions {
+      readonly pluginNoticeComponent?: PluginNoticeComponent;
+      readonly settings?: PluginSettings;
+    }
+
+    function createLifecycleComponent(app: App, registrar: EditorExtensionRegistrar, options: CreateLifecycleComponentOptions = {}): FrontmatterMarkdownLinksComponent {
       const abortSignalComponent = castTo<AbortSignalComponent>(new AbortSignalComponentCls('frontmatter-markdown-links'));
       const linkFixer = castTo<LinkFixer>(new LinkFixerCls());
       const patchedInputElementMap = castTo<PatchedInputElementMap>(new PatchedInputElementMapCls());
-      const pluginSettingsComponent = castTo<PluginSettingsComponent>({ settings: new PluginSettings() });
+      const pluginSettingsComponent = castTo<PluginSettingsComponent>({ settings: options.settings ?? new PluginSettings() });
 
       return new FrontmatterMarkdownLinksComponent({
         abortSignalComponent,
@@ -449,7 +458,7 @@ describe('FrontmatterMarkdownLinksComponent', () => {
         editorExtensionRegistrar: registrar,
         linkFixer,
         patchedInputElementMap,
-        pluginNoticeComponent: createMockPluginNoticeComponent(),
+        pluginNoticeComponent: options.pluginNoticeComponent ?? createMockPluginNoticeComponent(),
         pluginSettingsComponent
       });
     }
@@ -543,6 +552,32 @@ describe('FrontmatterMarkdownLinksComponent', () => {
 
         expect(vi.mocked(loop)).toHaveBeenCalled();
         expect(metadataCacheOn).toHaveBeenCalledWith('changed', expect.any(Function));
+        component.unload();
+      } finally {
+        vi.useRealTimers();
+      }
+    });
+
+    it.each([
+      { expectedNoticeCount: 1, shouldShowInitializationNotice: true },
+      { expectedNoticeCount: 0, shouldShowInitializationNotice: false }
+    ])('should start $expectedNoticeCount indexing notice(s) when shouldShowInitializationNotice is $shouldShowInitializationNotice', async ({ expectedNoticeCount, shouldShowInitializationNotice }) => {
+      vi.useFakeTimers();
+      try {
+        const { app, finishMetadataCacheIndexing, registerEditorExtension } = createLifecycleApp(true);
+        const pluginNoticeComponent = createMockPluginNoticeComponent();
+        const settings = new PluginSettings();
+        const component = createLifecycleComponent(app, strictProxy<EditorExtensionRegistrar>({ registerEditorExtension }), { pluginNoticeComponent, settings });
+        // Changed after the constructor, as the stored settings are loaded only then.
+        settings.shouldShowInitializationNotice = shouldShowInitializationNotice;
+
+        component.load();
+        await vi.runAllTimersAsync();
+
+        expect(pluginNoticeComponent.showNoticeAfterDelay).toHaveBeenCalledTimes(expectedNoticeCount);
+        // A wait left open would never let the async-operation tracking settle after the test.
+        finishMetadataCacheIndexing();
+        await vi.runAllTimersAsync();
         component.unload();
       } finally {
         vi.useRealTimers();
