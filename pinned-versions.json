@@ -55,7 +55,7 @@
     },
     "deepmerge-ts": {
       "section": "overrides",
-      "why": "Clears GHSA-ggr8-5vv4-36mx (deepmerge-ts stack exhaustion when merging recursive object graphs), patched in 8.0.0. Reached only transitively, through webdriverio -> @wdio/config / @wdio/utils / webdriver, and no direct bump gets there: every wdio package still declares deepmerge-ts@^7.0.3, the newest release included. NEVER take the `npm audit fix --force` remedy: it downgrades obsidian-integration-testing from 10.x to 1.1.2. The forced major is safe for these consumers. 8.0.0 breaks by renaming the mergeInfo system and aligning the customization shorthand, and a scan of the whole installed tree found only two bindings in use, `deepmerge` and `deepmergeCustom`. Both `deepmergeCustom` shapes present were run against 7.1.6 and 8.0.1 and produce identical output: @wdio/config's `mergeArrays` handler, which reads `meta.key` and returns `utils.actions.defaultMerge`, and webdriver's `deepmergeCustom({ mergeArrays: false })`.",
+      "why": "Clears GHSA-ggr8-5vv4-36mx (deepmerge-ts stack exhaustion when merging recursive object graphs), patched in 8.0.0. Reached only transitively, through webdriverio -> @wdio/config / @wdio/utils / webdriver, and no direct bump gets there: every wdio package still declares deepmerge-ts@^7.0.3, the newest release included. NEVER take the `npm audit fix --force` remedy: it downgrades obsidian-integration-testing from 10.x to 1.1.2. The forced major is safe for these consumers. 8.0.0 breaks by renaming the mergeInfo system and aligning the customization shorthand, and a scan of the whole installed tree found only two bindings in use, `deepmerge` and `deepmergeCustom`. Both `deepmergeCustom` shapes present were run against 7.1.6, 8.0.1 and 9.0.0 and produce identical output: @wdio/config's `mergeArrays` handler, which reads `meta.key` and returns `utils.actions.defaultMerge`, and webdriver's `deepmergeCustom({ mergeArrays: false })`.",
       "check": "node -e \"const fs=require('node:fs');process.stdout.write(JSON.parse(fs.readFileSync('node_modules/@wdio/utils/package.json','utf8')).dependencies['deepmerge-ts'])\"",
       "expect": "^7.0.3",
       "manualCheck": "The check reads the range @wdio/utils declares, not a version, because that range is what forces the override. When it moves to ^8 or later the override and this entry can both go. Before lifting it, re-run the deepmergeCustom probe rather than trusting the range alone: @wdio/config passes a handler that reads `meta.key`, and that is precisely the API 8.0.0 renamed, so a regression there would be silent rather than a crash."
@@ -93,6 +93,13 @@
       "check": "node -e \"const fs=require('node:fs');process.stdout.write(JSON.parse(fs.readFileSync('node_modules/@mnaoumov/typescript-dev-toolkit/package.json','utf8')).peerDependencies.satteri)\"",
       "expect": "^0.10.5 || ^0.11.6",
       "manualCheck": "Go back to a caret range once typescript-dev-toolkit peer-accepts satteri ^0.12.0 (and @astrojs/markdown-satteri depends on it). Re-run the sweep and the docs build."
+    },
+    "@mnaoumov/typescript-dev-toolkit": {
+      "section": "devDependencies",
+      "why": "Held at 16.2.x because @mnaoumov/obsidian-dev-toolkit 19.3.0, its newest release, peer-requires @mnaoumov/typescript-dev-toolkit ^15.4.0 || ^16.0.0. A caret range floats to 17.0.0, which npm ci refuses as a peer conflict. 16.2.0 is the newest version the peer range admits, and the release preflight refuses an older one.",
+      "check": "node -e \"const fs=require('node:fs');process.stdout.write(JSON.parse(fs.readFileSync('node_modules/@mnaoumov/obsidian-dev-toolkit/package.json','utf8')).peerDependencies['@mnaoumov/typescript-dev-toolkit'])\"",
+      "expect": "^15.4.0 || ^16.0.0",
+      "manualCheck": "When @mnaoumov/obsidian-dev-toolkit admits ^17.0.0, put the caret range back and delete this entry in the same commit."
     }
   }
 }

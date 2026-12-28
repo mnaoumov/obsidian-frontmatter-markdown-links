@@ -1,7 +1,10 @@
 import type { Editor } from 'obsidian';
 
 import { MonkeyAroundComponent } from '@mnaoumov/obsidian-lib/components/monkey-around-component';
-import { getPrototypeOf } from '@mnaoumov/typescript-lib/object-utils';
+import {
+  castTo,
+  getPrototypeOf
+} from '@mnaoumov/typescript-lib/object-utils';
 
 import { getLinkData } from '../links/link-data.ts';
 
@@ -34,7 +37,7 @@ export class EditorGetClickableTokenAtPatchComponent extends MonkeyAroundCompone
         const offset = originalThis.posToOffset(pos);
         const { node } = originalThis.cm.domAtPos(offset);
 
-        const parentEl = node.instanceOf(HTMLElement) ? node : node.parentElement;
+        const parentEl = node.nodeType === Node.ELEMENT_NODE ? castTo<HTMLElement>(node) : node.parentElement;
         const frontmatterEl = parentEl?.closest('.cm-hmd-frontmatter');
 
         if (!frontmatterEl) {
