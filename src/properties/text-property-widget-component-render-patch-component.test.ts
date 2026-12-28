@@ -45,51 +45,43 @@ function loadPatch(prototype: RenderPrototype): void {
 }
 
 describe('TextPropertyWidgetComponentRenderPatchComponent', () => {
-  it('should normalize an angle-bracket external link value before falling back', () => {
-    const prototype: RenderPrototype = { render: vi.fn() };
-    const original = prototype.render;
+  it.each([
+    { expected: 'https://example.com', name: 'an angle-bracket external link as its address', value: '<https://example.com>' },
+    { expected: 'https://example.com', name: 'an angle-bracket external link with an empty text as its address', value: '[](<https://example.com>)' },
+    { expected: '[Text](<https://example.com>)', name: 'an angle-bracket external link with a text unchanged', value: '[Text](<https://example.com>)' },
+    { expected: '[Text](<https://example.com>)', name: 'an external embed without its exclamation mark', value: '![Text](<https://example.com>)' },
+    { expected: '[[note]]', name: 'an embed without its exclamation mark', value: '![[note]]' },
+    { expected: 'plain', name: 'a plain value unchanged', value: 'plain' },
+    { expected: '', name: 'an empty value unchanged', value: '' }
+  ])('should render $name and keep the value as it was written', ({ expected, value }) => {
+    const renderedValues: string[] = [];
+    const prototype: RenderPrototype = {
+      render(this: TextPropertyWidgetComponent): void {
+        renderedValues.push(this.value);
+      }
+    };
     loadPatch(prototype);
 
-    const target = createTarget(prototype, '<https://example.com>');
+    const target = createTarget(prototype, value);
     callRender(prototype, target);
 
-    expect(target.value).toBe('https://example.com');
-    expect(original).toHaveBeenCalledTimes(1);
+    expect(renderedValues).toEqual([expected]);
+    expect(target.value).toBe(value);
   });
 
-  it('should strip the leading exclamation mark from an embed value before falling back', () => {
-    const prototype: RenderPrototype = { render: vi.fn() };
-    const original = prototype.render;
+  it('should keep the value as it was written when the render throws', () => {
+    const prototype: RenderPrototype = {
+      render: vi.fn(() => {
+        throw new Error('render failed');
+      })
+    };
     loadPatch(prototype);
 
     const target = createTarget(prototype, '![[note]]');
-    callRender(prototype, target);
 
-    expect(target.value).toBe('[[note]]');
-    expect(original).toHaveBeenCalledTimes(1);
-  });
-
-  it('should leave a plain value unchanged before falling back', () => {
-    const prototype: RenderPrototype = { render: vi.fn() };
-    const original = prototype.render;
-    loadPatch(prototype);
-
-    const target = createTarget(prototype, 'plain');
-    callRender(prototype, target);
-
-    expect(target.value).toBe('plain');
-    expect(original).toHaveBeenCalledTimes(1);
-  });
-
-  it('should leave an empty value unchanged before falling back', () => {
-    const prototype: RenderPrototype = { render: vi.fn() };
-    const original = prototype.render;
-    loadPatch(prototype);
-
-    const target = createTarget(prototype, '');
-    callRender(prototype, target);
-
-    expect(target.value).toBe('');
-    expect(original).toHaveBeenCalledTimes(1);
+    expect(() => {
+      callRender(prototype, target);
+    }).toThrow('render failed');
+    expect(target.value).toBe('![[note]]');
   });
 });

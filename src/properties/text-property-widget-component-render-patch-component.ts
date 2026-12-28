@@ -25,14 +25,33 @@ export class TextPropertyWidgetComponentRenderPatchComponent extends MonkeyAroun
         fallback,
         originalThis
       }) => {
-        const parseLinkResult = parseLink(originalThis.value);
-        if (parseLinkResult?.isExternal && parseLinkResult.hasAngleBrackets) {
-          originalThis.value = ensureNonNullable(parseLinkResult.encodedUrl);
-        } else if (parseLinkResult?.isEmbed) {
-          originalThis.value = parseLinkResult.raw.slice(1);
+        const { value } = originalThis;
+        originalThis.value = getValueToRender(value);
+        try {
+          fallback();
+        } finally {
+          // The widget puts its `value` back into the editor when an edit is canceled, and the next commit saves
+          // what the editor holds, so the converted form must not outlive the render.
+          originalThis.value = value;
         }
-        fallback();
       }
     });
   }
+}
+
+/**
+ * Converts a link Obsidian does not draw by itself into one it does.
+ *
+ * Obsidian draws `[Text](<https://example.com>)` as it is, so only an angle-bracket link without a text is
+ * replaced with its address.
+ */
+function getValueToRender(value: string): string {
+  const parseLinkResult = parseLink(value);
+  // The alias of `<https://example.com>` is its own address, so it is told apart by its opening bracket.
+  const hasText = parseLinkResult?.alias !== undefined && !parseLinkResult.raw.startsWith('<');
+  if (parseLinkResult?.isExternal && parseLinkResult.hasAngleBrackets && !hasText) {
+    return ensureNonNullable(parseLinkResult.encodedUrl);
+  }
+
+  return parseLinkResult?.isEmbed ? parseLinkResult.raw.slice(1) : value;
 }
