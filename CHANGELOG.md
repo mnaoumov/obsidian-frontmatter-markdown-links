@@ -2,7 +2,7 @@
 
 ## 3.3.0
 
-This release has 2 new features, 2 fixes and 4 documentation changes. 6 maintenance commits (tests, build, CI, refactoring, dependencies) are not listed.
+This release has 2 new features, 2 fixes, 2 improvements and 4 documentation changes. 6 maintenance commits (tests, build, CI, refactoring, dependencies) are not listed.
 
 ### New
 
@@ -13,6 +13,11 @@ This release has 2 new features, 2 fixes and 4 documentation changes. 6 maintena
 
 - **settings:** never save the defaults over settings that could not be read
 - **manifest:** give manifest.json the README's one-line description
+
+### Improved
+
+- **notices:** hide informative notices, the update notice included, by themselves after 10 seconds
+- **notices:** fit the buttons of the update notice on one line
 
 ### Documentation
 
