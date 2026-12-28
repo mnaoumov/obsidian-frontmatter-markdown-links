@@ -1,11 +1,11 @@
 {
   "id": "frontmatter-markdown-links",
   "name": "Frontmatter Markdown Links",
-  "version": "3.2.0",
+  "version": "3.3.0",
   "description": "Makes every link in a property a real link, even when one value holds several, so each one opens, resolves and counts as a backlink.",
   "author": "mnaoumov",
   "authorUrl": "https://github.com/mnaoumov/",
   "isDesktopOnly": false,
-  "minAppVersion": "1.15.1",
+  "minAppVersion": "1.16.2",
   "fundingUrl": "https://www.buymeacoffee.com/mnaoumov"
 }

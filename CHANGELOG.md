@@ -1,5 +1,26 @@
 # CHANGELOG
 
+## 3.3.0
+
+This release has 2 new features, 2 fixes and 4 documentation changes. 6 maintenance commits (tests, build, CI, refactoring, dependencies) are not listed.
+
+### New
+
+- **notice:** say that the plugin waits for Obsidian indexing to finish
+- **commands:** add `Request a feature` and `Start a discussion`
+
+### Fixed
+
+- **settings:** never save the defaults over settings that could not be read
+- **manifest:** give manifest.json the README's one-line description
+
+### Documentation
+
+- add .env.example with every key of .env
+- **demo-vault:** leave the start-note welcome out of the docs site
+- **changelog:** link issue references
+- **changelog:** describe what 2.5.8 shipped
+
 ## 3.2.0
 
 This release has 1 new feature, 2 fixes, 1 improvement and 8 documentation changes. 11 maintenance commits (tests, build, CI, refactoring, dependencies) are not listed.
