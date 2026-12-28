@@ -78,9 +78,9 @@ export class MultiTextPropertyComponentRenderValuesPatchComponent extends Monkey
           }, { capture: true });
 
           parentEl.addEventListener('click', ($event) => {
-            // A click listener on an element only ever receives a node as its target.
-            const targetNode = castTo<Node | null>($event.target);
-            if (!targetNode?.instanceOf(Element) || targetNode.closest('.multi-select-pill-remove-button')) {
+            // A click is only ever dispatched on an element, never on a text node.
+            const targetEl = castTo<Element | null>($event.target);
+            if (!targetEl || targetEl.closest('.multi-select-pill-remove-button')) {
               return;
             }
             $event.stopPropagation();

@@ -31,8 +31,8 @@ export function getDataAttributes(linkData: LinkData | null): Record<string, str
 }
 
 export function getLinkData(el: HTMLElement): LinkData | null {
-  const parentEl = el.closest('[data-frontmatter-markdown-links-link-data]');
-  if (!parentEl?.instanceOf(HTMLElement)) {
+  const parentEl = el.closest<HTMLElement>('[data-frontmatter-markdown-links-link-data]');
+  if (!parentEl) {
     return null;
   }
 
