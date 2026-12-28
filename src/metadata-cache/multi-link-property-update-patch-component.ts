@@ -26,7 +26,7 @@ interface SpanChange {
  * Obsidian's own link update knows a frontmatter link by its key alone. It rebuilds the link from the
  * entry's `original`, by an anchored regex, and writes the result back as the WHOLE value of that key.
  * The entries this plugin adds for a multi-link value carry that whole value as `original`, so the
- * markdown-link regex, whose lazy text group spans from the value's first `[`, reads every value as
+ * markdown-link regex, whose non-greedy text group spans from the value's first `[`, reads every value as
  * its LAST markdown link and writes the renamed note's name into that link, whichever link was renamed.
  *
  * So each such entry goes into the update as a stand-in whose `original` is only its own span, which
