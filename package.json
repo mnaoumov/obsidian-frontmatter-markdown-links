@@ -80,7 +80,7 @@
     "@codemirror/state": "6.7.6",
     "@codemirror/view": "6.43.13",
     "@commitlint/cli": "^21.3.0",
-    "@mnaoumov/obsidian-dev-toolkit": "^19.3.0",
+    "@mnaoumov/obsidian-dev-toolkit": "^19.6.1",
     "@mnaoumov/typescript-dev-toolkit": "~16.2.0",
     "@mnaoumov/typescript-test-toolkit": "^1.2.0",
     "@obsidian-typings/obsidian-public-latest": "^6.69.0",
