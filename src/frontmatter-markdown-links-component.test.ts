@@ -33,7 +33,6 @@ import {
   vi
 } from 'vitest';
 
-import type { LinkFixer } from './bases/link-fixer.ts';
 import type { FrontmatterMarkdownLinksCache } from './metadata-cache/frontmatter-markdown-links-cache.ts';
 import type { PatchedInputElementMap } from './properties/patched-input-element-map.ts';
 import type { PluginSettingsComponent } from './settings/plugin-settings-component.ts';
@@ -124,16 +123,6 @@ vi.mock('./bases/object-value-get-patch-component.ts', async () => {
   return { ObjectValueGetPatchComponent: class extends Component {} };
 });
 
-vi.mock('./bases/url-value-render-to-patch-component.ts', async () => {
-  const { Component } = await vi.importActual<ComponentModuleActual>('obsidian');
-  return { UrlValueRenderToPatchComponent: class extends Component {} };
-});
-
-vi.mock('./bases/list-value-render-to-patch-component.ts', async () => {
-  const { Component } = await vi.importActual<ComponentModuleActual>('obsidian');
-  return { ListValueRenderToPatchComponent: class extends Component {} };
-});
-
 vi.mock('./bases/string-value-render-to-patch-component.ts', async () => {
   const { Component } = await vi.importActual<ComponentModuleActual>('obsidian');
   return { StringValueRenderToPatchComponent: class extends Component {} };
@@ -212,15 +201,9 @@ import { getCacheSafe } from '@mnaoumov/obsidian-lib/metadata-cache';
 import { getMarkdownFilesSorted } from '@mnaoumov/obsidian-lib/vault';
 
 // eslint-disable-next-line import-x/first -- vi.mock must precede imports.
-import { LinkFixer as LinkFixerCls } from './bases/link-fixer.ts';
-// eslint-disable-next-line import-x/first -- vi.mock must precede imports.
-import { ListValueRenderToPatchComponent } from './bases/list-value-render-to-patch-component.ts';
-// eslint-disable-next-line import-x/first -- vi.mock must precede imports.
 import { ObjectValueGetPatchComponent } from './bases/object-value-get-patch-component.ts';
 // eslint-disable-next-line import-x/first -- vi.mock must precede imports.
 import { StringValueRenderToPatchComponent } from './bases/string-value-render-to-patch-component.ts';
-// eslint-disable-next-line import-x/first -- vi.mock must precede imports.
-import { UrlValueRenderToPatchComponent } from './bases/url-value-render-to-patch-component.ts';
 // eslint-disable-next-line import-x/first -- vi.mock must precede imports.
 import { FrontmatterMarkdownLinksComponent } from './frontmatter-markdown-links-component.ts';
 // eslint-disable-next-line import-x/first -- vi.mock must precede imports.
@@ -242,7 +225,6 @@ function createComponent(options: CreateComponentOptions = {}): FrontmatterMarkd
   const abortSignalComponent = options.abortSignalComponent
     ?? castTo<AbortSignalComponent>(new AbortSignalComponentCls('frontmatter-markdown-links'));
   const editorExtensionRegistrar = strictProxy<EditorExtensionRegistrar>({ registerEditorExtension: vi.fn() });
-  const linkFixer = castTo<LinkFixer>(new LinkFixerCls());
   const patchedInputElementMap = castTo<PatchedInputElementMap>(new PatchedInputElementMapCls());
   const settings = new PluginSettings();
   if (options.shouldShowInitializationNotice !== undefined) {
@@ -254,7 +236,6 @@ function createComponent(options: CreateComponentOptions = {}): FrontmatterMarkd
     abortSignalComponent,
     app,
     editorExtensionRegistrar,
-    linkFixer,
     patchedInputElementMap,
     pluginNoticeComponent: createMockPluginNoticeComponent(),
     pluginSettingsComponent
@@ -407,7 +388,6 @@ describe('FrontmatterMarkdownLinksComponent', () => {
 
     function createLifecycleComponent(app: App, registrar: EditorExtensionRegistrar, options: CreateLifecycleComponentOptions = {}): FrontmatterMarkdownLinksComponent {
       const abortSignalComponent = castTo<AbortSignalComponent>(new AbortSignalComponentCls('frontmatter-markdown-links'));
-      const linkFixer = castTo<LinkFixer>(new LinkFixerCls());
       const patchedInputElementMap = castTo<PatchedInputElementMap>(new PatchedInputElementMapCls());
       const pluginSettingsComponent = castTo<PluginSettingsComponent>({ settings: options.settings ?? new PluginSettings() });
 
@@ -415,7 +395,6 @@ describe('FrontmatterMarkdownLinksComponent', () => {
         abortSignalComponent,
         app,
         editorExtensionRegistrar: registrar,
-        linkFixer,
         patchedInputElementMap,
         pluginNoticeComponent: options.pluginNoticeComponent ?? createMockPluginNoticeComponent(),
         pluginSettingsComponent
@@ -597,10 +576,8 @@ describe('FrontmatterMarkdownLinksComponent', () => {
       try {
         const { app, registerEditorExtension } = createLifecycleApp();
         const loadSpies = [
-          ListValueRenderToPatchComponent,
           ObjectValueGetPatchComponent,
-          StringValueRenderToPatchComponent,
-          UrlValueRenderToPatchComponent
+          StringValueRenderToPatchComponent
         ].map((componentClass) => vi.spyOn(componentClass.prototype, 'load'));
         const registrar = strictProxy<EditorExtensionRegistrar>({ registerEditorExtension });
         const component = createLifecycleComponent(app, registrar);

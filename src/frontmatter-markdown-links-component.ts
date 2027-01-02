@@ -33,14 +33,11 @@ import {
   TFile
 } from 'obsidian';
 
-import type { LinkFixer } from './bases/link-fixer.ts';
 import type { PatchedInputElementMap } from './properties/patched-input-element-map.ts';
 import type { PluginSettingsComponent } from './settings/plugin-settings-component.ts';
 
-import { ListValueRenderToPatchComponent } from './bases/list-value-render-to-patch-component.ts';
 import { ObjectValueGetPatchComponent } from './bases/object-value-get-patch-component.ts';
 import { StringValueRenderToPatchComponent } from './bases/string-value-render-to-patch-component.ts';
-import { UrlValueRenderToPatchComponent } from './bases/url-value-render-to-patch-component.ts';
 import { EditorGetClickableTokenAtPatchComponent } from './editor/editor-get-clickable-token-at-patch-component.ts';
 import { FrontMatterLinksViewPlugin } from './editor/frontmatter-links-editor-extension.ts';
 import { isSourceMode } from './editor/source-mode.ts';
@@ -56,7 +53,6 @@ interface FrontmatterMarkdownLinksComponentConstructorParams {
   readonly abortSignalComponent: AbortSignalComponent;
   readonly app: App;
   readonly editorExtensionRegistrar: EditorExtensionRegistrar;
-  readonly linkFixer: LinkFixer;
   readonly patchedInputElementMap: PatchedInputElementMap;
   readonly pluginNoticeComponent: PluginNoticeComponent;
   readonly pluginSettingsComponent: PluginSettingsComponent;
@@ -85,7 +81,6 @@ export class FrontmatterMarkdownLinksComponent extends MetadataCacheReadyCompone
   private readonly editorExtensionRegistrar: EditorExtensionRegistrar;
   private frontmatterMarkdownLinksCache = new FrontmatterMarkdownLinksCache();
   private isEditorPatched = false;
-  private readonly linkFixer: LinkFixer;
   private readonly patchedInputElementMap: PatchedInputElementMap;
   private readonly pluginNoticeComponent: PluginNoticeComponent;
   private readonly pluginSettingsComponent: PluginSettingsComponent;
@@ -99,7 +94,6 @@ export class FrontmatterMarkdownLinksComponent extends MetadataCacheReadyCompone
     });
     this.abortSignalComponent = params.abortSignalComponent;
     this.editorExtensionRegistrar = params.editorExtensionRegistrar;
-    this.linkFixer = params.linkFixer;
     this.patchedInputElementMap = params.patchedInputElementMap;
     this.pluginNoticeComponent = params.pluginNoticeComponent;
     this.pluginSettingsComponent = params.pluginSettingsComponent;
@@ -163,9 +157,7 @@ export class FrontmatterMarkdownLinksComponent extends MetadataCacheReadyCompone
 
     this.addChild(new MenuShowAtMouseEventPatchComponent(this.app));
     this.addChild(new MultiLinkPropertyUpdatePatchComponent(this.app));
-    this.addChild(new ObjectValueGetPatchComponent(this.linkFixer));
-    this.addChild(new UrlValueRenderToPatchComponent(this.linkFixer));
-    this.addChild(new ListValueRenderToPatchComponent(this.linkFixer));
+    this.addChild(new ObjectValueGetPatchComponent());
     this.addChild(new StringValueRenderToPatchComponent(this.app));
 
     const allWindowsEventComponent = this.addChild(new AllWindowsEventComponent(this.app));
