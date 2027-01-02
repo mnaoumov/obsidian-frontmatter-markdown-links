@@ -3,7 +3,7 @@ import type { ParseLinkResult } from '@mnaoumov/obsidian-lib/parse-link';
 import { generateRawMarkdownLink } from '@mnaoumov/obsidian-lib/link';
 import { parseLink } from '@mnaoumov/obsidian-lib/parse-link';
 
-export const EXTERNAL_LINK_PREFIX = 'https://EXTERNAL_LINK_PREFIX.com/';
+const EXTERNAL_LINK_PREFIX = 'https://EXTERNAL_LINK_PREFIX.com/';
 
 export class LinkFixer {
   private externalLinkMaxId = 0;
