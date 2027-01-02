@@ -34,7 +34,7 @@ Open this note's **properties** (the panel at the top) and look at each value:
 
 **Step 1.** Look at `multipleLinks` in the properties above: two links, `Target note` and `Second target`, with ` and ` between them as text. Turn the plugin off and watch the panel redraw it as ONE link reading `[Target note]] and [Second target`, while every single-link value stays a link:
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Turn the plugin off
 ---
@@ -43,7 +43,7 @@ await require('/demoSetup.ts').disablePlugin(app, 'Plugin off. multipleLinks is 
 
 Turn it back on and the two links return:
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Turn the plugin back on
 ---
@@ -54,7 +54,7 @@ Manual equivalent for both: toggle `Frontmatter Markdown Links` in **Settings ->
 
 **Step 2.** Open this note again in `Source mode`, in a split beside this one, so its properties show as raw YAML. Every link value there is underlined:
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Open this note in Source mode beside this one
 ---
@@ -63,7 +63,7 @@ await require('/demoSetup.ts').openFrontmatterLinksNoteInSourceMode(app);
 
 In `Source mode` a link opens on a `Ctrl`-click (`Cmd`-click on macOS), as links in the note body do there. Do it on `[Second target]` in the `markdownLink:` line, or let the button do it - [Second target](<./Targets/Second target.md>) opens in a new tab:
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Ctrl-click the markdownLink value in Source mode
 ---
@@ -72,7 +72,7 @@ await require('/demoSetup.ts').modifierClickMarkdownLinkInSourceMode(app);
 
 With the plugin off, the same lines are plain text and the click does nothing. Close the `Source mode` copy when you are done:
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Close the Source mode copy
 ---

@@ -98,7 +98,7 @@ export async function modifierClickMarkdownLinkInSourceMode(app: App): Promise<v
  * pane, so its frontmatter shows as the raw YAML the plugin makes clickable. Reuses that split when it is
  * already open.
  *
- * The buttons stay in the original pane: Source mode shows a ```` ```code-button ```` fence as code, not
+ * The buttons stay in the original pane: Source mode shows a ```` ```codescript-toolkit-button ```` fence as code, not
  * as a button.
  *
  * Manual equivalent: open the note in a new pane and switch it to Source mode (**Toggle Live Preview/Source

@@ -17,7 +17,7 @@ This note's properties (the YAML frontmatter at the top of the note) link to:
 
 ## Try it
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Open "Third target" and show its Backlinks pane
 ---
@@ -30,7 +30,7 @@ Manual equivalent: open `Targets/Third target.md` (the **Quick switcher**, or th
 
 **Step 2.** Turn the plugin off. The backlink disappears, because Obsidian does not resolve a link inside a multi-link value:
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Turn the plugin off
 ---
@@ -39,7 +39,7 @@ await require('/demoSetup.ts').disablePlugin(app);
 
 **Step 3.** Turn it back on and the backlink returns:
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Turn the plugin back on
 ---
