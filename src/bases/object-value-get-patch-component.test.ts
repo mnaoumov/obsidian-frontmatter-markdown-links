@@ -1,5 +1,6 @@
 import {
   ListValue,
+  NullValue,
   ObjectValue
 } from 'obsidian-test-mocks/obsidian';
 import {
@@ -63,6 +64,14 @@ describe('ObjectValueGetPatchComponent', () => {
 
     expect(() => objectValue.get('key')).toThrow(error);
     expect(objectValue.data['key']).toBe('[alias](some/note.md)');
+  });
+
+  it('should not add a missing property to the keys of the object when it is read', () => {
+    loadPatch();
+    const objectValue = ObjectValue.create__({ key: 'value' });
+
+    expect(objectValue.get('missing')).toBe(NullValue.value);
+    expect(objectValue.keys()).toEqual(['key']);
   });
 
   it('should restore the original get on unload', () => {
