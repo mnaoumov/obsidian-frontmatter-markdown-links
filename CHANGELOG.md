@@ -1,5 +1,17 @@
 # CHANGELOG
 
+## 3.3.1
+
+This release has 1 fix and 1 documentation change. 7 maintenance commits (tests, build, CI, refactoring, dependencies) are not listed.
+
+### Fixed
+
+- **properties:** show the text of an external link with angle brackets
+
+### Documentation
+
+- **changelog:** add the notice changes of 3.3.0
+
 ## 3.3.0
 
 This release has 2 new features, 2 fixes, 2 improvements and 4 documentation changes. 6 maintenance commits (tests, build, CI, refactoring, dependencies) are not listed.
