@@ -27,7 +27,6 @@ import {
 } from 'obsidian-test-mocks/obsidian';
 import {
   afterEach,
-  beforeEach,
   describe,
   expect,
   it,
@@ -42,10 +41,6 @@ import type { PluginSettingsComponent } from './settings/plugin-settings-compone
 import { PluginSettings } from './settings/plugin-settings.ts';
 
 type AnyFunction = (...$arguments: never[]) => unknown;
-
-interface BasesLocal {
-  readonly note: BasesNotePrototype;
-}
 
 interface CacheGetKeysAccess {
   readonly getKeys: ReturnType<typeof vi.fn>;
@@ -69,16 +64,6 @@ interface ComponentModuleActual {
 
 interface HandleMetadataCacheChangedAccess {
   readonly handleMetadataCacheChanged: AnyFunction;
-}
-
-interface InternalPluginsLike {
-  readonly getEnabledPluginById: AnyFunction;
-}
-
-interface LifecycleAugmentApp {
-  readonly internalPlugins: InternalPluginsLike;
-  readonly vault: VaultGetMarkdownFilesLike;
-  readonly workspace: WorkspaceLeavesAndOnLike;
 }
 
 interface LinkDataShape {
@@ -105,32 +90,6 @@ interface ValidCacheInstance {
   readonly deleteKey: ReturnType<typeof vi.fn>;
   readonly getLinks: ReturnType<typeof vi.fn>;
   readonly isCacheValid: ReturnType<typeof vi.fn>;
-}
-
-interface VaultGetMarkdownFilesLike {
-  // eslint-disable-next-line typescript-dev-toolkit/readonly-interface-members -- The test fixture reassigns this member during setup or scenario changes.
-  getMarkdownFiles: AnyFunction;
-}
-
-interface WorkspaceLeavesAndOnLike {
-  readonly getLeavesOfType: AnyFunction;
-  readonly on: AnyFunction;
-}
-
-class BasesNotePrototype {
-  public data: Record<string, unknown> = {};
-  public get(key: string): unknown {
-    return this.data[key];
-  }
-}
-
-class MockBasesContext {
-  public _local: BasesLocal;
-  public constructor() {
-    // The note's `get` lives on a real prototype so the BasesNoteGetPatchComponent (stubbed) can be
-    // constructed with a real `getPrototypeOf(note)`.
-    this._local = { note: new BasesNotePrototype() };
-  }
 }
 
 // Stub the plugin's OWN sibling patch modules as no-op `Component` subclasses so the component's
@@ -160,23 +119,30 @@ vi.mock('./metadata-cache/multi-link-property-update-patch-component.ts', async 
   return { MultiLinkPropertyUpdatePatchComponent: class extends Component {} };
 });
 
-vi.mock('./bases/bases-note-get-patch-component.ts', async () => {
+vi.mock('./bases/object-value-get-patch-component.ts', async () => {
   const { Component } = await vi.importActual<ComponentModuleActual>('obsidian');
-  return { BasesNoteGetPatchComponent: class extends Component {} };
+  return { ObjectValueGetPatchComponent: class extends Component {} };
+});
+
+vi.mock('./bases/url-value-render-to-patch-component.ts', async () => {
+  const { Component } = await vi.importActual<ComponentModuleActual>('obsidian');
+  return { UrlValueRenderToPatchComponent: class extends Component {} };
+});
+
+vi.mock('./bases/list-value-render-to-patch-component.ts', async () => {
+  const { Component } = await vi.importActual<ComponentModuleActual>('obsidian');
+  return { ListValueRenderToPatchComponent: class extends Component {} };
+});
+
+vi.mock('./bases/string-value-render-to-patch-component.ts', async () => {
+  const { Component } = await vi.importActual<ComponentModuleActual>('obsidian');
+  return { StringValueRenderToPatchComponent: class extends Component {} };
 });
 
 vi.mock('./editor/editor-get-clickable-token-at-patch-component.ts', async () => {
   const { Component } = await vi.importActual<ComponentModuleActual>('obsidian');
   return { EditorGetClickableTokenAtPatchComponent: class extends Component {} };
 });
-
-// Stub the bases context constructor extraction (a runtime-coupled sibling module tested on its own).
-// The component test drives the patching orchestration, so the resolved constructor is set per run.
-// The rest of the module stays real, since `@mnaoumov/obsidian-lib` imports from it too.
-vi.mock('@obsidian-typings/obsidian-public-latest/implementations', async (importOriginal) => ({
-  ...(await importOriginal<typeof import('@obsidian-typings/obsidian-public-latest/implementations')>()),
-  getBasesContextConstructor: vi.fn()
-}));
 
 vi.mock('./editor/frontmatter-links-editor-extension.ts', () => ({
   FrontMatterLinksViewPlugin: { createEditorExtension: vi.fn().mockReturnValue([]) }
@@ -226,8 +192,7 @@ vi.mock('@mnaoumov/obsidian-lib/vault', async (importOriginal) => {
   const actual = await importOriginal<typeof import('@mnaoumov/obsidian-lib/vault')>();
   return {
     ...actual,
-    getMarkdownFilesSorted: vi.fn().mockReturnValue([]),
-    trashSafe: vi.fn().mockResolvedValue(true)
+    getMarkdownFilesSorted: vi.fn().mockReturnValue([])
   };
 });
 
@@ -244,15 +209,18 @@ import { loop } from '@mnaoumov/obsidian-lib/loop';
 // eslint-disable-next-line import-x/first -- vi.mock must precede imports.
 import { getCacheSafe } from '@mnaoumov/obsidian-lib/metadata-cache';
 // eslint-disable-next-line import-x/first -- vi.mock must precede imports.
-import {
-  getMarkdownFilesSorted,
-  trashSafe
-} from '@mnaoumov/obsidian-lib/vault';
-// eslint-disable-next-line import-x/first -- vi.mock must precede imports.
-import { getBasesContextConstructor } from '@obsidian-typings/obsidian-public-latest/implementations';
+import { getMarkdownFilesSorted } from '@mnaoumov/obsidian-lib/vault';
 
 // eslint-disable-next-line import-x/first -- vi.mock must precede imports.
 import { LinkFixer as LinkFixerCls } from './bases/link-fixer.ts';
+// eslint-disable-next-line import-x/first -- vi.mock must precede imports.
+import { ListValueRenderToPatchComponent } from './bases/list-value-render-to-patch-component.ts';
+// eslint-disable-next-line import-x/first -- vi.mock must precede imports.
+import { ObjectValueGetPatchComponent } from './bases/object-value-get-patch-component.ts';
+// eslint-disable-next-line import-x/first -- vi.mock must precede imports.
+import { StringValueRenderToPatchComponent } from './bases/string-value-render-to-patch-component.ts';
+// eslint-disable-next-line import-x/first -- vi.mock must precede imports.
+import { UrlValueRenderToPatchComponent } from './bases/url-value-render-to-patch-component.ts';
 // eslint-disable-next-line import-x/first -- vi.mock must precede imports.
 import { FrontmatterMarkdownLinksComponent } from './frontmatter-markdown-links-component.ts';
 // eslint-disable-next-line import-x/first -- vi.mock must precede imports.
@@ -352,12 +320,7 @@ afterEach(() => {
   mockCacheConstructor.mockImplementation(createMockCacheInstance);
   vi.mocked(getCacheSafe).mockReset().mockResolvedValue(null);
   vi.mocked(getMarkdownFilesSorted).mockReset().mockReturnValue([]);
-  vi.mocked(trashSafe).mockReset().mockResolvedValue(true);
   vi.mocked(loop).mockReset().mockResolvedValue(undefined);
-});
-
-beforeEach(() => {
-  vi.mocked(getBasesContextConstructor).mockReturnValue(castTo<ReturnType<typeof getBasesContextConstructor>>(MockBasesContext));
 });
 
 describe('FrontmatterMarkdownLinksComponent', () => {
@@ -409,10 +372,6 @@ describe('FrontmatterMarkdownLinksComponent', () => {
         },
         vault: {
           getFileByPath: vi.fn().mockReturnValue(null),
-          // A realistic vault has at least one markdown file.
-          // The real onMetadataCacheReady load path then reaches `patchBasesNote`'s normal branch.
-          // (The temp-file `vault.create` fallback is covered in the `patchBasesNote` describe block.)
-          getMarkdownFiles: vi.fn().mockReturnValue([makeTFile('existing.md')]),
           on: vi.fn().mockReturnValue({}),
           read: vi.fn().mockResolvedValue('')
         },
@@ -633,12 +592,16 @@ describe('FrontmatterMarkdownLinksComponent', () => {
       }
     });
 
-    it('should patch the bases note during onMetadataCacheReady', async () => {
+    it('should patch the Bases values during onMetadataCacheReady', async () => {
       vi.useFakeTimers();
       try {
         const { app, registerEditorExtension } = createLifecycleApp();
-        const augmented = castTo<LifecycleAugmentApp>(app);
-        augmented.vault.getMarkdownFiles = vi.fn().mockReturnValue([makeTFile('existing.md')]);
+        const loadSpies = [
+          ListValueRenderToPatchComponent,
+          ObjectValueGetPatchComponent,
+          StringValueRenderToPatchComponent,
+          UrlValueRenderToPatchComponent
+        ].map((componentClass) => vi.spyOn(componentClass.prototype, 'load'));
         const registrar = strictProxy<EditorExtensionRegistrar>({ registerEditorExtension });
         const component = createLifecycleComponent(app, registrar);
 
@@ -646,7 +609,9 @@ describe('FrontmatterMarkdownLinksComponent', () => {
         await vi.runAllTimersAsync();
         await waitForAllAsyncOperations();
 
-        expect(vi.mocked(getBasesContextConstructor)).toHaveBeenCalledWith(app);
+        for (const loadSpy of loadSpies) {
+          expect(loadSpy).toHaveBeenCalledTimes(1);
+        }
         component.unload();
       } finally {
         vi.useRealTimers();
@@ -1655,46 +1620,6 @@ describe('FrontmatterMarkdownLinksComponent', () => {
       await processItem(note);
 
       expect(cacheInstance.deleteKey).toHaveBeenCalledWith({ filePath: 'note.md', key: 'key' });
-    });
-  });
-
-  describe('patchBasesNote', () => {
-    it('should patch the note using an existing markdown file', async () => {
-      const component = createComponent();
-      const existingFile = makeTFile('existing.md');
-      setApp(
-        component,
-        castTo<App>({
-          vault: castTo<App['vault']>({
-            getMarkdownFiles: vi.fn().mockReturnValue([existingFile])
-          })
-        })
-      );
-
-      await component['patchBasesNote']();
-
-      expect(vi.mocked(getBasesContextConstructor)).toHaveBeenCalledWith(getApp(component));
-      expect(vi.mocked(trashSafe)).not.toHaveBeenCalled();
-    });
-
-    it('should create and trash a temporary markdown file when none exist', async () => {
-      const component = createComponent();
-      const temporaryFile = makeTFile('__TEMP__.md');
-      const create = vi.fn().mockResolvedValue(temporaryFile);
-      setApp(
-        component,
-        castTo<App>({
-          vault: castTo<App['vault']>({
-            create,
-            getMarkdownFiles: vi.fn().mockReturnValue([])
-          })
-        })
-      );
-
-      await component['patchBasesNote']();
-
-      expect(create).toHaveBeenCalled();
-      expect(vi.mocked(trashSafe)).toHaveBeenCalledWith(getApp(component), temporaryFile);
     });
   });
 });

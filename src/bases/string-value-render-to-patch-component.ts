@@ -1,29 +1,18 @@
-import type { BasesControl } from '@obsidian-typings/obsidian-public-latest';
 import type { App } from 'obsidian';
 
 import { MonkeyAroundComponent } from '@mnaoumov/obsidian-lib/components/monkey-around-component';
-import { getPrototypeOf } from '@mnaoumov/typescript-lib/object-utils';
+import { StringValue } from 'obsidian';
 
 import { didRenderStringValueLinks } from '../links/render-links.ts';
 
-interface StringValueRenderToPatchComponentConstructorParams {
-  readonly app: App;
-  readonly stringValue: BasesControl;
-}
-
 export class StringValueRenderToPatchComponent extends MonkeyAroundComponent {
-  private readonly app: App;
-  private readonly stringValue: BasesControl;
-
-  public constructor(params: StringValueRenderToPatchComponentConstructorParams) {
+  public constructor(private readonly app: App) {
     super();
-    this.app = params.app;
-    this.stringValue = params.stringValue;
   }
 
   public override onload(): void {
     this.registerMethodPatch({
-      $object: getPrototypeOf(this.stringValue),
+      $object: StringValue.prototype,
       methodName: 'renderTo',
       patchHandler: ({
         fallback,

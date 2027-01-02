@@ -1,0 +1,75 @@
+import {
+  ListValue,
+  ObjectValue
+} from 'obsidian-test-mocks/obsidian';
+import {
+  afterEach,
+  describe,
+  expect,
+  it,
+  vi
+} from 'vitest';
+
+import { LinkFixer } from './link-fixer.ts';
+import { ObjectValueGetPatchComponent } from './object-value-get-patch-component.ts';
+
+let loadedComponent: null | ObjectValueGetPatchComponent = null;
+
+afterEach(() => {
+  loadedComponent?.unload();
+  loadedComponent = null;
+});
+
+function loadPatch(): void {
+  loadedComponent = new ObjectValueGetPatchComponent(new LinkFixer());
+  loadedComponent.load();
+}
+
+describe('ObjectValueGetPatchComponent', () => {
+  it('should read a Markdown link as the value Bases reads as a link', () => {
+    loadPatch();
+    const objectValue = ObjectValue.create__({ key: '[alias](some/note.md)' });
+
+    expect(objectValue.get('key').toString()).toBe('[[some/note.md|alias]]');
+  });
+
+  it('should read the links of a list', () => {
+    loadPatch();
+    const objectValue = ObjectValue.create__({ key: ['[alias](some/note.md)', '[Example](https://example.com)'] });
+
+    const listValue = objectValue.get('key') as ListValue;
+
+    expect(listValue).toBeInstanceOf(ListValue);
+    expect(listValue.get(0).toString()).toBe('[[some/note.md|alias]]');
+    expect(listValue.get(1).toString()).toBe('https://EXTERNAL_LINK_PREFIX.com/1');
+  });
+
+  it('should keep the raw property unchanged', () => {
+    loadPatch();
+    const objectValue = ObjectValue.create__({ key: '[alias](some/note.md)' });
+
+    objectValue.get('key');
+
+    expect(objectValue.data['key']).toBe('[alias](some/note.md)');
+  });
+
+  it('should keep the raw property unchanged when the original get throws', () => {
+    loadPatch();
+    const objectValue = ObjectValue.create__({ key: '[alias](some/note.md)' });
+    const error = new Error('boom');
+    objectValue.lazyEvaluator = vi.fn().mockImplementation(() => {
+      throw error;
+    });
+
+    expect(() => objectValue.get('key')).toThrow(error);
+    expect(objectValue.data['key']).toBe('[alias](some/note.md)');
+  });
+
+  it('should restore the original get on unload', () => {
+    loadPatch();
+    loadedComponent?.unload();
+    const objectValue = ObjectValue.create__({ key: '[alias](some/note.md)' });
+
+    expect(objectValue.get('key').toString()).toBe('[alias](some/note.md)');
+  });
+});

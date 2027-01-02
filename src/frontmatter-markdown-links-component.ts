@@ -13,10 +13,7 @@ import { MetadataCacheReadyComponent } from '@mnaoumov/obsidian-lib/components/m
 import { loop } from '@mnaoumov/obsidian-lib/loop';
 import { getCacheSafe } from '@mnaoumov/obsidian-lib/metadata-cache';
 import { parseFrontmatterLinks } from '@mnaoumov/obsidian-lib/parse-link';
-import {
-  getMarkdownFilesSorted,
-  trashSafe
-} from '@mnaoumov/obsidian-lib/vault';
+import { getMarkdownFilesSorted } from '@mnaoumov/obsidian-lib/vault';
 import { filterInPlace } from '@mnaoumov/typescript-lib/array';
 import {
   convertAsyncToSync,
@@ -28,7 +25,6 @@ import {
   getNestedPropertyValue,
   normalizeOptionalProperties
 } from '@mnaoumov/typescript-lib/object-utils';
-import { getBasesContextConstructor } from '@obsidian-typings/obsidian-public-latest/implementations';
 import {
   Keymap,
   MarkdownView,
@@ -41,7 +37,10 @@ import type { LinkFixer } from './bases/link-fixer.ts';
 import type { PatchedInputElementMap } from './properties/patched-input-element-map.ts';
 import type { PluginSettingsComponent } from './settings/plugin-settings-component.ts';
 
-import { BasesNoteGetPatchComponent } from './bases/bases-note-get-patch-component.ts';
+import { ListValueRenderToPatchComponent } from './bases/list-value-render-to-patch-component.ts';
+import { ObjectValueGetPatchComponent } from './bases/object-value-get-patch-component.ts';
+import { StringValueRenderToPatchComponent } from './bases/string-value-render-to-patch-component.ts';
+import { UrlValueRenderToPatchComponent } from './bases/url-value-render-to-patch-component.ts';
 import { EditorGetClickableTokenAtPatchComponent } from './editor/editor-get-clickable-token-at-patch-component.ts';
 import { FrontMatterLinksViewPlugin } from './editor/frontmatter-links-editor-extension.ts';
 import { isSourceMode } from './editor/source-mode.ts';
@@ -164,6 +163,10 @@ export class FrontmatterMarkdownLinksComponent extends MetadataCacheReadyCompone
 
     this.addChild(new MenuShowAtMouseEventPatchComponent(this.app));
     this.addChild(new MultiLinkPropertyUpdatePatchComponent(this.app));
+    this.addChild(new ObjectValueGetPatchComponent(this.linkFixer));
+    this.addChild(new UrlValueRenderToPatchComponent(this.linkFixer));
+    this.addChild(new ListValueRenderToPatchComponent(this.linkFixer));
+    this.addChild(new StringValueRenderToPatchComponent(this.app));
 
     const allWindowsEventComponent = this.addChild(new AllWindowsEventComponent(this.app));
     allWindowsEventComponent.registerAllDocumentsDomEvent({
@@ -176,8 +179,6 @@ export class FrontmatterMarkdownLinksComponent extends MetadataCacheReadyCompone
       options: { capture: true },
       type: 'mouseover'
     });
-
-    await this.patchBasesNote();
   }
 
   private checkAborted(): boolean {
@@ -315,31 +316,6 @@ export class FrontmatterMarkdownLinksComponent extends MetadataCacheReadyCompone
     }
 
     this.frontmatterMarkdownLinksCache.rename(oldPath, file);
-  }
-
-  private async patchBasesNote(): Promise<void> {
-    const basesContextCtor = getBasesContextConstructor(this.app);
-
-    let mdFile = this.app.vault.getMarkdownFiles()[0];
-    let shouldDeleteMdFile = false;
-    if (!mdFile) {
-      mdFile = await this.app.vault.create(`__TEMP__${activeWindow.crypto.randomUUID()}.md`, '');
-      shouldDeleteMdFile = true;
-    }
-
-    const context = new basesContextCtor(this.app, {}, {}, mdFile);
-
-    this.addChild(
-      new BasesNoteGetPatchComponent({
-        app: this.app,
-        basesNote: context._local.note,
-        linkFixer: this.linkFixer
-      })
-    );
-
-    if (shouldDeleteMdFile) {
-      await trashSafe(this.app, mdFile);
-    }
   }
 
   private async processAllNotes(): Promise<void> {

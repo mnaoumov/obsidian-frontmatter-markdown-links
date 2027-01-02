@@ -7,10 +7,9 @@ import {
   it
 } from 'vitest';
 
-import {
-  EXTERNAL_LINK_PREFIX,
-  LinkFixer
-} from './link-fixer.ts';
+import { LinkFixer } from './link-fixer.ts';
+
+const EXTERNAL_LINK_PREFIX = 'https://EXTERNAL_LINK_PREFIX.com/';
 
 interface AnchorInContainer {
   readonly aEl: HTMLAnchorElement;
