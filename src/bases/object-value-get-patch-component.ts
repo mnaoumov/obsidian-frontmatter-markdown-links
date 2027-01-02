@@ -21,6 +21,11 @@ export class ObjectValueGetPatchComponent extends MonkeyAroundComponent {
         originalArguments: [key],
         originalThis
       }) => {
+        if (!Object.hasOwn(originalThis.data, key)) {
+          // Writing the key, even to put `undefined` back, would add it to the keys of the note.
+          return fallback();
+        }
+
         const value = originalThis.data[key];
 
         try {
