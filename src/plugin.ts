@@ -10,7 +10,6 @@ import { PluginEventSourceImpl } from '@mnaoumov/obsidian-lib/plugin/plugin-even
 
 import type { MigratableSettings } from './settings/advanced-rename-and-delete-handler.ts';
 
-import { LinkFixer } from './bases/link-fixer.ts';
 import { FrontmatterMarkdownLinksComponent } from './frontmatter-markdown-links-component.ts';
 import { PatchedInputElementMap } from './properties/patched-input-element-map.ts';
 import {
@@ -66,7 +65,6 @@ export class Plugin extends PluginBase {
       })
     );
 
-    const linkFixer = new LinkFixer();
     const patchedInputElementMap = new PatchedInputElementMap();
     const editorExtensionRegistrar = new PluginEditorExtensionRegistrar(this);
 
@@ -75,7 +73,6 @@ export class Plugin extends PluginBase {
         abortSignalComponent: this.abortSignalComponent,
         app: this.app,
         editorExtensionRegistrar,
-        linkFixer,
         patchedInputElementMap,
         pluginNoticeComponent: this.pluginNoticeComponent,
         pluginSettingsComponent

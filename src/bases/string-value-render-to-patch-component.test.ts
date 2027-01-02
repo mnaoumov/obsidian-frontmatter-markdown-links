@@ -19,12 +19,11 @@ afterEach(() => {
   loadedComponent = null;
 });
 
-function renderPatched(data: string): HTMLElement {
+function renderPatched(data: string, containerEl: HTMLElement = createDiv()): HTMLElement {
   const app = App.createConfigured__();
   loadedComponent = new StringValueRenderToPatchComponent(app.asOriginalType__());
   loadedComponent.load();
 
-  const containerEl = createDiv();
   StringValue.create__(data).renderTo(containerEl, RenderContext.create__(app));
   return containerEl;
 }
@@ -43,5 +42,12 @@ describe('StringValueRenderToPatchComponent', () => {
     const linkEl = containerEl.querySelector('[data-frontmatter-markdown-links-link-data]');
     expect(linkEl?.classList.contains('internal-link')).toBe(true);
     expect(containerEl.textContent).toContain('text ');
+  });
+
+  it.each(['external-link', 'internal-link'])('should leave the text of an %s plain when it holds a link itself', (cls) => {
+    const containerEl = renderPatched('https://example.com', createEl('a', { cls }));
+
+    expect(containerEl.textContent).toBe('https://example.com');
+    expect(containerEl.childElementCount).toBe(0);
   });
 });

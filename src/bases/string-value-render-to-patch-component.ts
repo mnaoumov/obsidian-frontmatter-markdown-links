@@ -5,6 +5,8 @@ import { StringValue } from 'obsidian';
 
 import { didRenderStringValueLinks } from '../links/render-links.ts';
 
+const LINK_SELECTOR = '.external-link, .internal-link';
+
 export class StringValueRenderToPatchComponent extends MonkeyAroundComponent {
   public constructor(private readonly app: App) {
     super();
@@ -23,6 +25,12 @@ export class StringValueRenderToPatchComponent extends MonkeyAroundComponent {
         // `didRenderStringValueLinks` empties the container and re-renders text + link spans; otherwise
         // it leaves the native plain-text rendering untouched.
         fallback();
+
+        if (containerEl.matches(LINK_SELECTOR)) {
+          // The string is the text of a link that Bases draws. A link in it would be a link inside a link.
+          return;
+        }
+
         didRenderStringValueLinks({
           app: this.app,
           containerEl,

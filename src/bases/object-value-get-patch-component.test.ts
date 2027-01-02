@@ -1,7 +1,8 @@
 import {
   ListValue,
   NullValue,
-  ObjectValue
+  ObjectValue,
+  Value
 } from 'obsidian-test-mocks/obsidian';
 import {
   afterEach,
@@ -11,7 +12,6 @@ import {
   vi
 } from 'vitest';
 
-import { LinkFixer } from './link-fixer.ts';
 import { ObjectValueGetPatchComponent } from './object-value-get-patch-component.ts';
 
 let loadedComponent: null | ObjectValueGetPatchComponent = null;
@@ -22,7 +22,7 @@ afterEach(() => {
 });
 
 function loadPatch(): void {
-  loadedComponent = new ObjectValueGetPatchComponent(new LinkFixer());
+  loadedComponent = new ObjectValueGetPatchComponent();
   loadedComponent.load();
 }
 
@@ -42,7 +42,24 @@ describe('ObjectValueGetPatchComponent', () => {
 
     expect(listValue).toBeInstanceOf(ListValue);
     expect(listValue.get(0).toString()).toBe('[[some/note.md|alias]]');
-    expect(listValue.get(1).toString()).toBe('https://EXTERNAL_LINK_PREFIX.com/1');
+    expect(listValue.get(1).toString()).toBe('https://example.com');
+  });
+
+  it('should read an external link with a text as equal values every time', () => {
+    loadPatch();
+    const objectValue = ObjectValue.create__({ key: '[Example](https://example.com)' });
+
+    const firstValue = objectValue.get('key');
+
+    expect(firstValue.toString()).toBe('https://example.com');
+    expect(Value.equals(firstValue, objectValue.get('key'))).toBe(true);
+  });
+
+  it.each(['tags', 'Tags'])('should leave %s to Obsidian', (key) => {
+    loadPatch();
+    const objectValue = ObjectValue.create__({ [key]: ['tag', '[Example](https://example.com)'] });
+
+    expect((objectValue.get(key) as ListValue).get(1).toString()).toBe('[Example](https://example.com)');
   });
 
   it('should keep the raw property unchanged', () => {
