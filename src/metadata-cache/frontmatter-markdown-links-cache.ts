@@ -414,7 +414,7 @@ function checkFileRecord(value: unknown): value is FileRecord {
 }
 
 function checkLinks(value: unknown): value is FrontmatterLinkCache[] {
-  return Array.isArray(value) && value.every((link: unknown) => {
+  return Array.isArray(value) && value.every((link) => {
     return typeof link === 'object' && link !== null && 'key' in link && typeof link.key === 'string'
       && 'link' in link && typeof link.link === 'string'
       && 'original' in link && typeof link.original === 'string'

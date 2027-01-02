@@ -96,10 +96,10 @@
     },
     "@mnaoumov/typescript-dev-toolkit": {
       "section": "devDependencies",
-      "why": "Held at 16.2.x because @mnaoumov/obsidian-dev-toolkit 19.3.0, its newest release, peer-requires @mnaoumov/typescript-dev-toolkit ^15.4.0 || ^16.0.0. A caret range floats to 17.0.0, which npm ci refuses as a peer conflict. 16.2.0 is the newest version the peer range admits, and the release preflight refuses an older one.",
+      "why": "Held on 18.1 (tilde) so the sweep does not float it to 19.0.0 (published 2026-12-31), which npm cannot resolve: @mnaoumov/obsidian-dev-toolkit 19.6.1, its newest release, peers ^15.4.0 || ^16.0.0 || ^17.0.0 || ^18.0.0.",
       "check": "node -e \"const fs=require('node:fs');process.stdout.write(JSON.parse(fs.readFileSync('node_modules/@mnaoumov/obsidian-dev-toolkit/package.json','utf8')).peerDependencies['@mnaoumov/typescript-dev-toolkit'])\"",
-      "expect": "^15.4.0 || ^16.0.0",
-      "manualCheck": "When @mnaoumov/obsidian-dev-toolkit admits ^17.0.0, put the caret range back and delete this entry in the same commit."
+      "expect": "^15.4.0 || ^16.0.0 || ^17.0.0 || ^18.0.0",
+      "manualCheck": "Go back to a caret range once obsidian-dev-toolkit peer-accepts typescript-dev-toolkit ^19.0.0. Re-run the sweep and the gate."
     }
   }
 }

@@ -1742,7 +1742,7 @@ describe('cache connection ownership', () => {
     const report = vi.spyOn(asyncFunctions, 'invokeAsyncSafely').mockImplementation((callback) => {
       const result = callback();
       if (result instanceof Promise) {
-        reports.push(result.catch((error: unknown) => error));
+        reports.push(result.catch((error) => error));
       }
     });
     await component['processAllNotes']();

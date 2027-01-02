@@ -2,8 +2,7 @@ import { MonkeyAroundComponent } from '@mnaoumov/obsidian-lib/components/monkey-
 import {
   App,
   Menu,
-  MenuItem,
-  MenuSeparator
+  MenuItem
 } from 'obsidian';
 
 import { getLinkData } from './link-data.ts';
@@ -30,7 +29,7 @@ export class MenuShowAtMouseEventPatchComponent extends MonkeyAroundComponent {
         }
 
         const linkData = getLinkData(target);
-        if (!linkData || menu.items.some((menuItem: MenuItem | MenuSeparator) => (menuItem instanceof MenuItem) && menuItem.section === 'open')) {
+        if (!linkData || menu.items.some((menuItem) => (menuItem instanceof MenuItem) && menuItem.section === 'open')) {
           return fallback();
         }
         if (linkData.isExternalUrl) {
